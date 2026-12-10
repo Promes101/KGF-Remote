@@ -1,0 +1,39 @@
+KGF Remote — receptor (celular do desktop)
+==========================================
+
+Rode no Termux (o mesmo app que abre o Termux:X11), fora de qualquer Linux/proot.
+
+1) Instale as dependências:
+
+   pkg update
+   pkg install x11-repo xdotool python
+
+2) Teste o ambiente (opcional, mas recomendado):
+
+   bash diagnostico.sh
+
+3) Inicie o receptor:
+
+   bash start-receiver.sh
+
+   Ele mostra o IP, a senha de 4 dígitos e o display. Deixe essa janela aberta
+   e use esses dados no app KGF Remote do outro celular.
+
+Se o mouse não mexer, rode:
+
+   bash diagnostico.sh
+
+e confira se aparece "X11 OK". Se não aparecer, abra o Termux:X11 e rode:
+
+   bash start-receiver.sh --display :0
+
+Opções úteis:
+
+   --port 8765       muda a porta
+   --token 1234      define a senha manualmente
+   --no-token        desliga a senha (não recomendado)
+   --display :0      força o display do Termux:X11
+   --dry-run         mostra os eventos sem executar
+   --verbose         mostra cada comando xdotool
+
+Mais detalhes: https://github.com/Promes101/KGF-Remote

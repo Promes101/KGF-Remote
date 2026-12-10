@@ -1,0 +1,595 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-label="Ilustração do painel KGF Remote: mouse Matrix no centro, botões do mouse à esquerda e setas com Enter à direita">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#05150d"/>
+      <stop offset="60%" stop-color="#010604"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </radialGradient>
+    <linearGradient id="btnGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b2416"/>
+      <stop offset="1" stop-color="#020a06"/>
+    </linearGradient>
+    <linearGradient id="enterGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#123a22"/>
+      <stop offset="1" stop-color="#04130a"/>
+    </linearGradient>
+    <pattern id="ltr" width="22" height="22" patternUnits="userSpaceOnUse">
+      <text x="3" y="9" font-family="ui-monospace,monospace" font-size="9" fill="#39ff8b" opacity=".85">0</text>
+      <text x="12" y="20" font-family="ui-monospace,monospace" font-size="9" fill="#39ff8b" opacity=".55">1</text>
+    </pattern>
+    <clipPath id="centerClip"><rect x="170" y="82" width="830" height="498" rx="20"/></clipPath>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="620" fill="url(#bg)"/>
+
+  <!-- cabeçalho -->
+  <circle cx="34" cy="36" r="5.5" fill="#39ff8b" filter="url(#glow)"/>
+  <text x="50" y="41" font-family="ui-monospace,monospace" font-size="12" fill="#9dffc4" opacity=".72" letter-spacing="1">192.168.1.23</text>
+  <g font-family="ui-monospace,monospace" font-size="11" font-weight="700" fill="#79ffb4">
+    <rect x="918" y="20" width="58" height="32" rx="9" fill="#06180f" fill-opacity=".75" stroke="#39ff8b" stroke-opacity=".35"/>
+    <text x="947" y="40" text-anchor="middle">SOM</text>
+    <rect x="986" y="20" width="82" height="32" rx="9" fill="#06180f" fill-opacity=".75" stroke="#39ff8b" stroke-opacity=".35"/>
+    <text x="1027" y="40" text-anchor="middle">TECLADO</text>
+    <rect x="1078" y="20" width="58" height="32" rx="9" fill="#06180f" fill-opacity=".75" stroke="#39ff8b" stroke-opacity=".35"/>
+    <text x="1107" y="40" text-anchor="middle">SAIR</text>
+  </g>
+
+  <!-- área central -->
+  <rect x="170" y="82" width="830" height="498" rx="20" fill="#010604" stroke="#39ff8b" stroke-opacity=".35"/>
+  <g clip-path="url(#centerClip)">
+    <rect x="170" y="82" width="830" height="498" fill="#010604"/>
+    <g opacity=".9">
+    <text x="178" y="548" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.26">C</text>
+    <text x="178" y="565" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.31">2</text>
+    <text x="178" y="582" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.18">3</text>
+    <text x="178" y="599" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.33">1</text>
+    <text x="178" y="96" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.09">6</text>
+    <text x="178" y="113" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.2">D</text>
+    <text x="178" y="130" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.11">7</text>
+    <text x="178" y="147" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.1">D</text>
+    <text x="178" y="164" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">3</text>
+    <text x="178" y="181" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">7</text>
+    <text x="178" y="198" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#c9ffdf" opacity="0.95">1</text>
+    <text x="196" y="324" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.35">1</text>
+    <text x="196" y="341" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.24">1</text>
+    <text x="196" y="358" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.16">4</text>
+    <text x="196" y="375" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.23">4</text>
+    <text x="196" y="392" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.24">9</text>
+    <text x="196" y="409" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.11">5</text>
+    <text x="196" y="426" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.18">6</text>
+    <text x="196" y="443" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.24">2</text>
+    <text x="196" y="460" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.22">6</text>
+    <text x="196" y="477" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.3">D</text>
+    <text x="196" y="494" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.24">E</text>
+    <text x="196" y="511" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.18">E</text>
+    <text x="196" y="528" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">7</text>
+    <text x="196" y="545" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">5</text>
+    <text x="196" y="562" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#c9ffdf" opacity="0.95">7</text>
+    <text x="214" y="317" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.33">F</text>
+    <text x="214" y="334" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.16">E</text>
+    <text x="214" y="351" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.11">2</text>
+    <text x="214" y="368" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.13">D</text>
+    <text x="214" y="385" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">A</text>
+    <text x="214" y="402" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">4</text>
+    <text x="214" y="419" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#c9ffdf" opacity="0.95">F</text>
+    <text x="232" y="506" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.29">2</text>
+    <text x="232" y="523" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.18">A</text>
+    <text x="232" y="540" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.25">B</text>
+    <text x="232" y="557" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.1">E</text>
+    <text x="232" y="574" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.34">2</text>
+    <text x="232" y="591" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.28">F</text>
+    <text x="232" y="88" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.1">2</text>
+    <text x="232" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.26">9</text>
+    <text x="232" y="122" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.16">E</text>
+    <text x="232" y="139" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">C</text>
+    <text x="232" y="156" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">B</text>
+    <text x="232" y="173" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#c9ffdf" opacity="0.95">0</text>
+    <text x="250" y="182" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.22">3</text>
+    <text x="250" y="199" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.3">6</text>
+    <text x="250" y="216" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.29">4</text>
+    <text x="250" y="233" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.19">C</text>
+    <text x="250" y="250" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.1">F</text>
+    <text x="250" y="267" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.19">E</text>
+    <text x="250" y="284" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.33">8</text>
+    <text x="250" y="301" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.32">D</text>
+    <text x="250" y="318" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.28">8</text>
+    <text x="250" y="335" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.27">B</text>
+    <text x="250" y="352" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">C</text>
+    <text x="250" y="369" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">7</text>
+    <text x="250" y="386" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#c9ffdf" opacity="0.95">4</text>
+    <text x="268" y="591" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.26">7</text>
+    <text x="268" y="88" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.22">0</text>
+    <text x="268" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.15">5</text>
+    <text x="268" y="122" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.12">0</text>
+    <text x="268" y="139" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">B</text>
+    <text x="268" y="156" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">A</text>
+    <text x="268" y="173" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#c9ffdf" opacity="0.95">4</text>
+    <text x="286" y="549" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.21">1</text>
+    <text x="286" y="566" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.19">C</text>
+    <text x="286" y="583" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.11">C</text>
+    <text x="286" y="600" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.1">C</text>
+    <text x="286" y="97" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.36">2</text>
+    <text x="286" y="114" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.13">E</text>
+    <text x="286" y="131" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.25">A</text>
+    <text x="286" y="148" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.08">3</text>
+    <text x="286" y="165" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.23">4</text>
+    <text x="286" y="182" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.25">B</text>
+    <text x="286" y="199" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.32">2</text>
+    <text x="286" y="216" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">C</text>
+    <text x="286" y="233" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">4</text>
+    <text x="286" y="250" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#c9ffdf" opacity="0.95">8</text>
+    <text x="304" y="334" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.11">F</text>
+    <text x="304" y="351" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.36">F</text>
+    <text x="304" y="368" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.21">E</text>
+    <text x="304" y="385" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.1">9</text>
+    <text x="304" y="402" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.29">3</text>
+    <text x="304" y="419" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.21">8</text>
+    <text x="304" y="436" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.22">5</text>
+    <text x="304" y="453" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.35">6</text>
+    <text x="304" y="470" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">B</text>
+    <text x="304" y="487" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">4</text>
+    <text x="304" y="504" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#c9ffdf" opacity="0.95">0</text>
+    <text x="322" y="146" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.27">2</text>
+    <text x="322" y="163" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.23">8</text>
+    <text x="322" y="180" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.18">5</text>
+    <text x="322" y="197" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.23">7</text>
+    <text x="322" y="214" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.26">A</text>
+    <text x="322" y="231" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.31">6</text>
+    <text x="322" y="248" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.29">C</text>
+    <text x="322" y="265" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.14">7</text>
+    <text x="322" y="282" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.18">F</text>
+    <text x="322" y="299" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.36">0</text>
+    <text x="322" y="316" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.21">8</text>
+    <text x="322" y="333" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">6</text>
+    <text x="322" y="350" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">B</text>
+    <text x="322" y="367" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#c9ffdf" opacity="0.95">E</text>
+    <text x="340" y="552" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.1">B</text>
+    <text x="340" y="569" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.14">3</text>
+    <text x="340" y="586" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.17">6</text>
+    <text x="340" y="83" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.25">F</text>
+    <text x="340" y="100" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.21">0</text>
+    <text x="340" y="117" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.3">B</text>
+    <text x="340" y="134" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.31">2</text>
+    <text x="340" y="151" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.33">3</text>
+    <text x="340" y="168" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">6</text>
+    <text x="340" y="185" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">F</text>
+    <text x="340" y="202" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#c9ffdf" opacity="0.95">5</text>
+    <text x="358" y="450" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.1">A</text>
+    <text x="358" y="467" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.21">C</text>
+    <text x="358" y="484" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.28">2</text>
+    <text x="358" y="501" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.36">5</text>
+    <text x="358" y="518" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.12">0</text>
+    <text x="358" y="535" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.31">E</text>
+    <text x="358" y="552" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.25">4</text>
+    <text x="358" y="569" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.26">F</text>
+    <text x="358" y="586" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.12">B</text>
+    <text x="358" y="83" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">4</text>
+    <text x="358" y="100" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">0</text>
+    <text x="358" y="117" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#c9ffdf" opacity="0.95">0</text>
+    <text x="376" y="287" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.2">4</text>
+    <text x="376" y="304" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.31">6</text>
+    <text x="376" y="321" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.09">6</text>
+    <text x="376" y="338" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.16">6</text>
+    <text x="376" y="355" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">7</text>
+    <text x="376" y="372" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">A</text>
+    <text x="376" y="389" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#c9ffdf" opacity="0.95">8</text>
+    <text x="394" y="221" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.1">4</text>
+    <text x="394" y="238" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.33">B</text>
+    <text x="394" y="255" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.31">D</text>
+    <text x="394" y="272" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.23">4</text>
+    <text x="394" y="289" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.32">0</text>
+    <text x="394" y="306" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.25">5</text>
+    <text x="394" y="323" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.13">4</text>
+    <text x="394" y="340" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.25">F</text>
+    <text x="394" y="357" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.24">3</text>
+    <text x="394" y="374" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.27">A</text>
+    <text x="394" y="391" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.3">F</text>
+    <text x="394" y="408" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">3</text>
+    <text x="394" y="425" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">1</text>
+    <text x="394" y="442" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#c9ffdf" opacity="0.95">7</text>
+    <text x="412" y="133" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.22">3</text>
+    <text x="412" y="150" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.29">0</text>
+    <text x="412" y="167" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.2">2</text>
+    <text x="412" y="184" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.27">6</text>
+    <text x="412" y="201" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.22">E</text>
+    <text x="412" y="218" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.22">F</text>
+    <text x="412" y="235" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">7</text>
+    <text x="412" y="252" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">8</text>
+    <text x="412" y="269" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#c9ffdf" opacity="0.95">6</text>
+    <text x="430" y="567" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.19">3</text>
+    <text x="430" y="584" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.1">A</text>
+    <text x="430" y="601" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.2">7</text>
+    <text x="430" y="98" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.27">6</text>
+    <text x="430" y="115" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.33">3</text>
+    <text x="430" y="132" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.34">4</text>
+    <text x="430" y="149" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.12">B</text>
+    <text x="430" y="166" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.35">4</text>
+    <text x="430" y="183" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.29">7</text>
+    <text x="430" y="200" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.19">3</text>
+    <text x="430" y="217" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">F</text>
+    <text x="430" y="234" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">5</text>
+    <text x="430" y="251" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#c9ffdf" opacity="0.95">7</text>
+    <text x="448" y="399" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.17">C</text>
+    <text x="448" y="416" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.18">6</text>
+    <text x="448" y="433" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.28">2</text>
+    <text x="448" y="450" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.17">0</text>
+    <text x="448" y="467" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.2">E</text>
+    <text x="448" y="484" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">0</text>
+    <text x="448" y="501" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">C</text>
+    <text x="448" y="518" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#c9ffdf" opacity="0.95">A</text>
+    <text x="466" y="348" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.11">2</text>
+    <text x="466" y="365" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.35">7</text>
+    <text x="466" y="382" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.1">3</text>
+    <text x="466" y="399" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.09">8</text>
+    <text x="466" y="416" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.16">5</text>
+    <text x="466" y="433" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.31">4</text>
+    <text x="466" y="450" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.19">8</text>
+    <text x="466" y="467" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.28">F</text>
+    <text x="466" y="484" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.16">2</text>
+    <text x="466" y="501" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.2">5</text>
+    <text x="466" y="518" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.16">2</text>
+    <text x="466" y="535" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">0</text>
+    <text x="466" y="552" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">2</text>
+    <text x="466" y="569" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#c9ffdf" opacity="0.95">8</text>
+    <text x="484" y="338" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.1">7</text>
+    <text x="484" y="355" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.21">3</text>
+    <text x="484" y="372" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.36">A</text>
+    <text x="484" y="389" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.34">D</text>
+    <text x="484" y="406" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">8</text>
+    <text x="484" y="423" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">4</text>
+    <text x="484" y="440" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#c9ffdf" opacity="0.95">1</text>
+    <text x="502" y="400" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.35">3</text>
+    <text x="502" y="417" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.09">8</text>
+    <text x="502" y="434" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.34">6</text>
+    <text x="502" y="451" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.23">9</text>
+    <text x="502" y="468" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.16">6</text>
+    <text x="502" y="485" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.16">5</text>
+    <text x="502" y="502" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.36">0</text>
+    <text x="502" y="519" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.08">1</text>
+    <text x="502" y="536" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.22">6</text>
+    <text x="502" y="553" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.34">7</text>
+    <text x="502" y="570" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.26">3</text>
+    <text x="502" y="587" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">D</text>
+    <text x="502" y="84" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">F</text>
+    <text x="502" y="101" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#c9ffdf" opacity="0.95">C</text>
+    <text x="520" y="152" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.36">6</text>
+    <text x="520" y="169" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.14">A</text>
+    <text x="520" y="186" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.19">4</text>
+    <text x="520" y="203" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.35">B</text>
+    <text x="520" y="220" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.08">4</text>
+    <text x="520" y="237" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.2">8</text>
+    <text x="520" y="254" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.1">1</text>
+    <text x="520" y="271" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.32">C</text>
+    <text x="520" y="288" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.25">9</text>
+    <text x="520" y="305" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.09">9</text>
+    <text x="520" y="322" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.12">5</text>
+    <text x="520" y="339" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">E</text>
+    <text x="520" y="356" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">0</text>
+    <text x="520" y="373" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#c9ffdf" opacity="0.95">8</text>
+    <text x="538" y="556" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.15">A</text>
+    <text x="538" y="573" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.14">9</text>
+    <text x="538" y="590" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.08">5</text>
+    <text x="538" y="87" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.1">C</text>
+    <text x="538" y="104" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.22">8</text>
+    <text x="538" y="121" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.15">6</text>
+    <text x="538" y="138" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.11">0</text>
+    <text x="538" y="155" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.12">2</text>
+    <text x="538" y="172" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">1</text>
+    <text x="538" y="189" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">C</text>
+    <text x="538" y="206" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#c9ffdf" opacity="0.95">0</text>
+    <text x="556" y="150" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.1">7</text>
+    <text x="556" y="167" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.26">4</text>
+    <text x="556" y="184" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.29">C</text>
+    <text x="556" y="201" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.12">F</text>
+    <text x="556" y="218" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.09">4</text>
+    <text x="556" y="235" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.29">D</text>
+    <text x="556" y="252" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.33">4</text>
+    <text x="556" y="269" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">0</text>
+    <text x="556" y="286" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">7</text>
+    <text x="556" y="303" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#c9ffdf" opacity="0.95">2</text>
+    <text x="574" y="508" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.35">B</text>
+    <text x="574" y="525" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.31">C</text>
+    <text x="574" y="542" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.26">1</text>
+    <text x="574" y="559" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">7</text>
+    <text x="574" y="576" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">F</text>
+    <text x="574" y="593" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#c9ffdf" opacity="0.95">8</text>
+    <text x="592" y="244" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.29">2</text>
+    <text x="592" y="261" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.26">2</text>
+    <text x="592" y="278" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.29">2</text>
+    <text x="592" y="295" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">F</text>
+    <text x="592" y="312" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">8</text>
+    <text x="592" y="329" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#c9ffdf" opacity="0.95">2</text>
+    <text x="610" y="107" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.14">6</text>
+    <text x="610" y="124" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.22">E</text>
+    <text x="610" y="141" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.1">C</text>
+    <text x="610" y="158" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.29">9</text>
+    <text x="610" y="175" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.1">6</text>
+    <text x="610" y="192" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.17">4</text>
+    <text x="610" y="209" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.25">9</text>
+    <text x="610" y="226" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">4</text>
+    <text x="610" y="243" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">0</text>
+    <text x="610" y="260" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#c9ffdf" opacity="0.95">F</text>
+    <text x="628" y="262" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.27">3</text>
+    <text x="628" y="279" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.16">F</text>
+    <text x="628" y="296" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.21">9</text>
+    <text x="628" y="313" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">E</text>
+    <text x="628" y="330" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">3</text>
+    <text x="628" y="347" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#c9ffdf" opacity="0.95">6</text>
+    <text x="646" y="566" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.08">F</text>
+    <text x="646" y="583" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.1">E</text>
+    <text x="646" y="600" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.36">E</text>
+    <text x="646" y="97" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.14">C</text>
+    <text x="646" y="114" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.1">6</text>
+    <text x="646" y="131" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.12">2</text>
+    <text x="646" y="148" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.35">8</text>
+    <text x="646" y="165" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">4</text>
+    <text x="646" y="182" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">8</text>
+    <text x="646" y="199" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#c9ffdf" opacity="0.95">3</text>
+    <text x="664" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.19">F</text>
+    <text x="664" y="122" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.08">5</text>
+    <text x="664" y="139" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.27">F</text>
+    <text x="664" y="156" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.16">C</text>
+    <text x="664" y="173" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.2">4</text>
+    <text x="664" y="190" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.17">C</text>
+    <text x="664" y="207" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.08">A</text>
+    <text x="664" y="224" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.31">A</text>
+    <text x="664" y="241" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">3</text>
+    <text x="664" y="258" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">6</text>
+    <text x="664" y="275" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#c9ffdf" opacity="0.95">0</text>
+    <text x="682" y="118" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.19">2</text>
+    <text x="682" y="135" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.18">2</text>
+    <text x="682" y="152" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.29">D</text>
+    <text x="682" y="169" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.16">1</text>
+    <text x="682" y="186" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.31">1</text>
+    <text x="682" y="203" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.26">9</text>
+    <text x="682" y="220" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.15">4</text>
+    <text x="682" y="237" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">8</text>
+    <text x="682" y="254" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">D</text>
+    <text x="682" y="271" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#c9ffdf" opacity="0.95">A</text>
+    <text x="700" y="440" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.33">D</text>
+    <text x="700" y="457" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.34">C</text>
+    <text x="700" y="474" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.28">6</text>
+    <text x="700" y="491" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.34">1</text>
+    <text x="700" y="508" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.21">D</text>
+    <text x="700" y="525" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.26">4</text>
+    <text x="700" y="542" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">9</text>
+    <text x="700" y="559" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">F</text>
+    <text x="700" y="576" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#c9ffdf" opacity="0.95">1</text>
+    <text x="718" y="561" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.2">F</text>
+    <text x="718" y="578" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.16">9</text>
+    <text x="718" y="595" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.19">8</text>
+    <text x="718" y="92" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.16">7</text>
+    <text x="718" y="109" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.11">C</text>
+    <text x="718" y="126" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.1">5</text>
+    <text x="718" y="143" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.23">F</text>
+    <text x="718" y="160" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.33">E</text>
+    <text x="718" y="177" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.2">E</text>
+    <text x="718" y="194" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.15">6</text>
+    <text x="718" y="211" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.18">5</text>
+    <text x="718" y="228" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">2</text>
+    <text x="718" y="245" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">A</text>
+    <text x="718" y="262" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#c9ffdf" opacity="0.95">7</text>
+    <text x="736" y="122" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.33">6</text>
+    <text x="736" y="139" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.19">D</text>
+    <text x="736" y="156" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.19">6</text>
+    <text x="736" y="173" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.29">A</text>
+    <text x="736" y="190" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.16">F</text>
+    <text x="736" y="207" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.12">B</text>
+    <text x="736" y="224" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.11">6</text>
+    <text x="736" y="241" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.19">7</text>
+    <text x="736" y="258" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">E</text>
+    <text x="736" y="275" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">D</text>
+    <text x="736" y="292" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#c9ffdf" opacity="0.95">9</text>
+    <text x="754" y="561" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.28">D</text>
+    <text x="754" y="578" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.35">F</text>
+    <text x="754" y="595" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.08">F</text>
+    <text x="754" y="92" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">C</text>
+    <text x="754" y="109" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">E</text>
+    <text x="754" y="126" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#c9ffdf" opacity="0.95">E</text>
+    <text x="772" y="446" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.12">7</text>
+    <text x="772" y="463" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.34">3</text>
+    <text x="772" y="480" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.1">E</text>
+    <text x="772" y="497" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.08">1</text>
+    <text x="772" y="514" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.15">4</text>
+    <text x="772" y="531" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.26">1</text>
+    <text x="772" y="548" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">9</text>
+    <text x="772" y="565" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">4</text>
+    <text x="772" y="582" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#c9ffdf" opacity="0.95">8</text>
+    <text x="790" y="355" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.11">3</text>
+    <text x="790" y="372" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.23">9</text>
+    <text x="790" y="389" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.19">6</text>
+    <text x="790" y="406" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.3">7</text>
+    <text x="790" y="423" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.08">0</text>
+    <text x="790" y="440" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.36">9</text>
+    <text x="790" y="457" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.35">8</text>
+    <text x="790" y="474" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.21">7</text>
+    <text x="790" y="491" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.23">7</text>
+    <text x="790" y="508" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.35">0</text>
+    <text x="790" y="525" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.1">9</text>
+    <text x="790" y="542" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">6</text>
+    <text x="790" y="559" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">F</text>
+    <text x="790" y="576" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#c9ffdf" opacity="0.95">D</text>
+    <text x="808" y="121" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.34">D</text>
+    <text x="808" y="138" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.22">7</text>
+    <text x="808" y="155" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.28">A</text>
+    <text x="808" y="172" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.27">B</text>
+    <text x="808" y="189" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">6</text>
+    <text x="808" y="206" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">0</text>
+    <text x="808" y="223" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#c9ffdf" opacity="0.95">9</text>
+    <text x="826" y="524" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.35">F</text>
+    <text x="826" y="541" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.29">9</text>
+    <text x="826" y="558" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.14">6</text>
+    <text x="826" y="575" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.15">7</text>
+    <text x="826" y="592" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.11">9</text>
+    <text x="826" y="89" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.25">F</text>
+    <text x="826" y="106" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.22">7</text>
+    <text x="826" y="123" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.35">1</text>
+    <text x="826" y="140" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.34">4</text>
+    <text x="826" y="157" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.14">1</text>
+    <text x="826" y="174" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.2">4</text>
+    <text x="826" y="191" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">1</text>
+    <text x="826" y="208" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">5</text>
+    <text x="826" y="225" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#c9ffdf" opacity="0.95">C</text>
+    <text x="844" y="517" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.29">A</text>
+    <text x="844" y="534" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.34">2</text>
+    <text x="844" y="551" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.13">A</text>
+    <text x="844" y="568" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.09">E</text>
+    <text x="844" y="585" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.31">C</text>
+    <text x="844" y="82" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.2">A</text>
+    <text x="844" y="99" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.08">3</text>
+    <text x="844" y="116" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.1">8</text>
+    <text x="844" y="133" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.35">D</text>
+    <text x="844" y="150" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.24">3</text>
+    <text x="844" y="167" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">6</text>
+    <text x="844" y="184" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">C</text>
+    <text x="844" y="201" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#c9ffdf" opacity="0.95">B</text>
+    <text x="862" y="470" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.1">D</text>
+    <text x="862" y="487" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.13">F</text>
+    <text x="862" y="504" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.13">E</text>
+    <text x="862" y="521" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.29">B</text>
+    <text x="862" y="538" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.09">F</text>
+    <text x="862" y="555" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.15">D</text>
+    <text x="862" y="572" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.09">C</text>
+    <text x="862" y="589" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">1</text>
+    <text x="862" y="86" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">E</text>
+    <text x="862" y="103" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#c9ffdf" opacity="0.95">2</text>
+    <text x="880" y="121" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.33">2</text>
+    <text x="880" y="138" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.18">A</text>
+    <text x="880" y="155" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.35">A</text>
+    <text x="880" y="172" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">1</text>
+    <text x="880" y="189" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">8</text>
+    <text x="880" y="206" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#c9ffdf" opacity="0.95">A</text>
+    <text x="898" y="146" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.09">2</text>
+    <text x="898" y="163" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.11">7</text>
+    <text x="898" y="180" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.35">E</text>
+    <text x="898" y="197" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.3">C</text>
+    <text x="898" y="214" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.31">D</text>
+    <text x="898" y="231" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.34">4</text>
+    <text x="898" y="248" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.08">5</text>
+    <text x="898" y="265" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">9</text>
+    <text x="898" y="282" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">4</text>
+    <text x="898" y="299" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#c9ffdf" opacity="0.95">7</text>
+    <text x="916" y="494" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.18">E</text>
+    <text x="916" y="511" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.22">2</text>
+    <text x="916" y="528" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.29">C</text>
+    <text x="916" y="545" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.19">7</text>
+    <text x="916" y="562" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.21">1</text>
+    <text x="916" y="579" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.12">A</text>
+    <text x="916" y="596" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.33">D</text>
+    <text x="916" y="93" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.15">2</text>
+    <text x="916" y="110" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">2</text>
+    <text x="916" y="127" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">6</text>
+    <text x="916" y="144" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#c9ffdf" opacity="0.95">3</text>
+    <text x="934" y="270" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.13">E</text>
+    <text x="934" y="287" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.2">4</text>
+    <text x="934" y="304" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.29">7</text>
+    <text x="934" y="321" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.3">3</text>
+    <text x="934" y="338" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.16">9</text>
+    <text x="934" y="355" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.18">8</text>
+    <text x="934" y="372" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.14">8</text>
+    <text x="934" y="389" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.13">7</text>
+    <text x="934" y="406" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.12">7</text>
+    <text x="934" y="423" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">6</text>
+    <text x="934" y="440" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">A</text>
+    <text x="934" y="457" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#c9ffdf" opacity="0.95">2</text>
+    <text x="952" y="118" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.22">7</text>
+    <text x="952" y="135" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.26">7</text>
+    <text x="952" y="152" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.26">3</text>
+    <text x="952" y="169" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.11">1</text>
+    <text x="952" y="186" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.33">F</text>
+    <text x="952" y="203" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.32">7</text>
+    <text x="952" y="220" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.09">B</text>
+    <text x="952" y="237" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.15">9</text>
+    <text x="952" y="254" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.13">1</text>
+    <text x="952" y="271" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">6</text>
+    <text x="952" y="288" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">2</text>
+    <text x="952" y="305" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#c9ffdf" opacity="0.95">B</text>
+    <text x="970" y="497" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.25">E</text>
+    <text x="970" y="514" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.11">0</text>
+    <text x="970" y="531" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.14">B</text>
+    <text x="970" y="548" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.18">B</text>
+    <text x="970" y="565" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.14">1</text>
+    <text x="970" y="582" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.09">8</text>
+    <text x="970" y="599" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.31">6</text>
+    <text x="970" y="96" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.19">A</text>
+    <text x="970" y="113" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.13">B</text>
+    <text x="970" y="130" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.1">9</text>
+    <text x="970" y="147" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.3">1</text>
+    <text x="970" y="164" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">F</text>
+    <text x="970" y="181" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">2</text>
+    <text x="970" y="198" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#c9ffdf" opacity="0.95">D</text>
+    <text x="988" y="454" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.26">4</text>
+    <text x="988" y="471" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.26">2</text>
+    <text x="988" y="488" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.27">C</text>
+    <text x="988" y="505" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#39ff8b" opacity="0.36">D</text>
+    <text x="988" y="522" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">9</text>
+    <text x="988" y="539" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#5bffa4" opacity="0.65">D</text>
+    <text x="988" y="556" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#c9ffdf" opacity="0.95">1</text>
+    </g>
+
+    <!-- máscara Anonymous feita de letras -->
+    <g opacity=".16">
+      <path fill-rule="evenodd" fill="url(#ltr)" d="M585 150 C650 150 700 190 708 260 C714 320 698 380 684 415 C668 455 632 495 585 520 C538 495 502 455 486 415 C472 380 456 320 462 260 C470 190 520 150 585 150 Z M525 265 c18 -16 48 -16 56 6 c5 18 -14 32 -33 30 c-20 -2 -33 -20 -23 -36 Z M645 265 c-18 -16 -48 -16 -56 6 c-5 18 14 32 33 30 c20 -2 33 -20 23 -36 Z"/>
+      <path fill="none" stroke="#39ff8b" stroke-opacity=".18" d="M585 150 C650 150 700 190 708 260 C714 320 698 380 684 415 C668 455 632 495 585 520 C538 495 502 455 486 415 C472 380 456 320 462 260 C470 190 520 150 585 150 Z"/>
+    </g>
+
+    <!-- scanlines -->
+    <g stroke="#000000" stroke-opacity=".18" stroke-width="1">
+      <line x1="170" y1="84" x2="1000" y2="84"/><line x1="170" y1="87" x2="1000" y2="87"/><line x1="170" y1="90" x2="1000" y2="90"/><line x1="170" y1="93" x2="1000" y2="93"/><line x1="170" y1="96" x2="1000" y2="96"/><line x1="170" y1="99" x2="1000" y2="99"/><line x1="170" y1="102" x2="1000" y2="102"/><line x1="170" y1="105" x2="1000" y2="105"/><line x1="170" y1="108" x2="1000" y2="108"/><line x1="170" y1="111" x2="1000" y2="111"/><line x1="170" y1="114" x2="1000" y2="114"/><line x1="170" y1="117" x2="1000" y2="117"/><line x1="170" y1="120" x2="1000" y2="120"/><line x1="170" y1="123" x2="1000" y2="123"/><line x1="170" y1="126" x2="1000" y2="126"/><line x1="170" y1="129" x2="1000" y2="129"/><line x1="170" y1="132" x2="1000" y2="132"/><line x1="170" y1="135" x2="1000" y2="135"/><line x1="170" y1="138" x2="1000" y2="138"/><line x1="170" y1="141" x2="1000" y2="141"/><line x1="170" y1="144" x2="1000" y2="144"/><line x1="170" y1="147" x2="1000" y2="147"/><line x1="170" y1="150" x2="1000" y2="150"/><line x1="170" y1="153" x2="1000" y2="153"/><line x1="170" y1="156" x2="1000" y2="156"/><line x1="170" y1="159" x2="1000" y2="159"/><line x1="170" y1="162" x2="1000" y2="162"/><line x1="170" y1="165" x2="1000" y2="165"/><line x1="170" y1="168" x2="1000" y2="168"/><line x1="170" y1="171" x2="1000" y2="171"/><line x1="170" y1="174" x2="1000" y2="174"/><line x1="170" y1="177" x2="1000" y2="177"/><line x1="170" y1="180" x2="1000" y2="180"/><line x1="170" y1="183" x2="1000" y2="183"/><line x1="170" y1="186" x2="1000" y2="186"/><line x1="170" y1="189" x2="1000" y2="189"/><line x1="170" y1="192" x2="1000" y2="192"/><line x1="170" y1="195" x2="1000" y2="195"/><line x1="170" y1="198" x2="1000" y2="198"/><line x1="170" y1="201" x2="1000" y2="201"/><line x1="170" y1="204" x2="1000" y2="204"/><line x1="170" y1="207" x2="1000" y2="207"/><line x1="170" y1="210" x2="1000" y2="210"/><line x1="170" y1="213" x2="1000" y2="213"/><line x1="170" y1="216" x2="1000" y2="216"/><line x1="170" y1="219" x2="1000" y2="219"/><line x1="170" y1="222" x2="1000" y2="222"/><line x1="170" y1="225" x2="1000" y2="225"/><line x1="170" y1="228" x2="1000" y2="228"/><line x1="170" y1="231" x2="1000" y2="231"/><line x1="170" y1="234" x2="1000" y2="234"/><line x1="170" y1="237" x2="1000" y2="237"/><line x1="170" y1="240" x2="1000" y2="240"/><line x1="170" y1="243" x2="1000" y2="243"/><line x1="170" y1="246" x2="1000" y2="246"/><line x1="170" y1="249" x2="1000" y2="249"/><line x1="170" y1="252" x2="1000" y2="252"/><line x1="170" y1="255" x2="1000" y2="255"/><line x1="170" y1="258" x2="1000" y2="258"/><line x1="170" y1="261" x2="1000" y2="261"/><line x1="170" y1="264" x2="1000" y2="264"/><line x1="170" y1="267" x2="1000" y2="267"/><line x1="170" y1="270" x2="1000" y2="270"/><line x1="170" y1="273" x2="1000" y2="273"/><line x1="170" y1="276" x2="1000" y2="276"/><line x1="170" y1="279" x2="1000" y2="279"/><line x1="170" y1="282" x2="1000" y2="282"/><line x1="170" y1="285" x2="1000" y2="285"/><line x1="170" y1="288" x2="1000" y2="288"/><line x1="170" y1="291" x2="1000" y2="291"/><line x1="170" y1="294" x2="1000" y2="294"/><line x1="170" y1="297" x2="1000" y2="297"/><line x1="170" y1="300" x2="1000" y2="300"/><line x1="170" y1="303" x2="1000" y2="303"/><line x1="170" y1="306" x2="1000" y2="306"/><line x1="170" y1="309" x2="1000" y2="309"/><line x1="170" y1="312" x2="1000" y2="312"/><line x1="170" y1="315" x2="1000" y2="315"/><line x1="170" y1="318" x2="1000" y2="318"/><line x1="170" y1="321" x2="1000" y2="321"/><line x1="170" y1="324" x2="1000" y2="324"/><line x1="170" y1="327" x2="1000" y2="327"/><line x1="170" y1="330" x2="1000" y2="330"/><line x1="170" y1="333" x2="1000" y2="333"/><line x1="170" y1="336" x2="1000" y2="336"/><line x1="170" y1="339" x2="1000" y2="339"/><line x1="170" y1="342" x2="1000" y2="342"/><line x1="170" y1="345" x2="1000" y2="345"/><line x1="170" y1="348" x2="1000" y2="348"/><line x1="170" y1="351" x2="1000" y2="351"/><line x1="170" y1="354" x2="1000" y2="354"/><line x1="170" y1="357" x2="1000" y2="357"/><line x1="170" y1="360" x2="1000" y2="360"/><line x1="170" y1="363" x2="1000" y2="363"/><line x1="170" y1="366" x2="1000" y2="366"/><line x1="170" y1="369" x2="1000" y2="369"/><line x1="170" y1="372" x2="1000" y2="372"/><line x1="170" y1="375" x2="1000" y2="375"/><line x1="170" y1="378" x2="1000" y2="378"/><line x1="170" y1="381" x2="1000" y2="381"/><line x1="170" y1="384" x2="1000" y2="384"/><line x1="170" y1="387" x2="1000" y2="387"/><line x1="170" y1="390" x2="1000" y2="390"/><line x1="170" y1="393" x2="1000" y2="393"/><line x1="170" y1="396" x2="1000" y2="396"/><line x1="170" y1="399" x2="1000" y2="399"/><line x1="170" y1="402" x2="1000" y2="402"/><line x1="170" y1="405" x2="1000" y2="405"/><line x1="170" y1="408" x2="1000" y2="408"/><line x1="170" y1="411" x2="1000" y2="411"/><line x1="170" y1="414" x2="1000" y2="414"/><line x1="170" y1="417" x2="1000" y2="417"/><line x1="170" y1="420" x2="1000" y2="420"/><line x1="170" y1="423" x2="1000" y2="423"/><line x1="170" y1="426" x2="1000" y2="426"/><line x1="170" y1="429" x2="1000" y2="429"/><line x1="170" y1="432" x2="1000" y2="432"/><line x1="170" y1="435" x2="1000" y2="435"/><line x1="170" y1="438" x2="1000" y2="438"/><line x1="170" y1="441" x2="1000" y2="441"/><line x1="170" y1="444" x2="1000" y2="444"/><line x1="170" y1="447" x2="1000" y2="447"/><line x1="170" y1="450" x2="1000" y2="450"/><line x1="170" y1="453" x2="1000" y2="453"/><line x1="170" y1="456" x2="1000" y2="456"/><line x1="170" y1="459" x2="1000" y2="459"/><line x1="170" y1="462" x2="1000" y2="462"/><line x1="170" y1="465" x2="1000" y2="465"/><line x1="170" y1="468" x2="1000" y2="468"/><line x1="170" y1="471" x2="1000" y2="471"/><line x1="170" y1="474" x2="1000" y2="474"/><line x1="170" y1="477" x2="1000" y2="477"/><line x1="170" y1="480" x2="1000" y2="480"/><line x1="170" y1="483" x2="1000" y2="483"/><line x1="170" y1="486" x2="1000" y2="486"/><line x1="170" y1="489" x2="1000" y2="489"/><line x1="170" y1="492" x2="1000" y2="492"/><line x1="170" y1="495" x2="1000" y2="495"/><line x1="170" y1="498" x2="1000" y2="498"/><line x1="170" y1="501" x2="1000" y2="501"/><line x1="170" y1="504" x2="1000" y2="504"/><line x1="170" y1="507" x2="1000" y2="507"/><line x1="170" y1="510" x2="1000" y2="510"/><line x1="170" y1="513" x2="1000" y2="513"/><line x1="170" y1="516" x2="1000" y2="516"/><line x1="170" y1="519" x2="1000" y2="519"/><line x1="170" y1="522" x2="1000" y2="522"/><line x1="170" y1="525" x2="1000" y2="525"/><line x1="170" y1="528" x2="1000" y2="528"/><line x1="170" y1="531" x2="1000" y2="531"/><line x1="170" y1="534" x2="1000" y2="534"/><line x1="170" y1="537" x2="1000" y2="537"/><line x1="170" y1="540" x2="1000" y2="540"/><line x1="170" y1="543" x2="1000" y2="543"/><line x1="170" y1="546" x2="1000" y2="546"/><line x1="170" y1="549" x2="1000" y2="549"/><line x1="170" y1="552" x2="1000" y2="552"/><line x1="170" y1="555" x2="1000" y2="555"/><line x1="170" y1="558" x2="1000" y2="558"/><line x1="170" y1="561" x2="1000" y2="561"/><line x1="170" y1="564" x2="1000" y2="564"/><line x1="170" y1="567" x2="1000" y2="567"/><line x1="170" y1="570" x2="1000" y2="570"/><line x1="170" y1="573" x2="1000" y2="573"/><line x1="170" y1="576" x2="1000" y2="576"/><line x1="170" y1="579" x2="1000" y2="579"/>
+    </g>
+
+    <!-- mira -->
+    <g stroke="#39ff8b" stroke-opacity=".6">
+      <line x1="585" y1="82" x2="585" y2="580"/>
+      <line x1="170" y1="331" x2="1000" y2="331"/>
+    </g>
+    <circle cx="585" cy="331" r="22" fill="none" stroke="#8dffbe" stroke-opacity=".85"/>
+    <circle cx="585" cy="331" r="4" fill="#d6ffe6" filter="url(#glow)"/>
+  </g>
+  <text x="184" y="106" font-family="ui-monospace,monospace" font-size="10" letter-spacing="2" fill="#9dffc4" opacity=".7">X 0585 · Y 0331</text>
+  <text x="585" y="562" text-anchor="middle" font-family="ui-monospace,monospace" font-size="8.5" letter-spacing="1.5" fill="#9dffc4" opacity=".45">ARRASTE = MOVER · TOQUE = CLIQUE · 2 DEDOS = ROLAGEM</text>
+
+  <!-- botões do mouse -->
+  
+    <g>
+      <rect x="34" y="140" width="118" height="118" rx="16" fill="url(#btnGrad)" stroke="#39ff8b" stroke-opacity=".42"/>
+      <text x="93" y="203" text-anchor="middle" font-family="ui-monospace,monospace" font-size="44" font-weight="700" fill="#8dffbe" opacity=".95">1</text>
+      <text x="93" y="232" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" font-weight="700" letter-spacing="2" fill="#7dffb6" opacity=".55">ESQ</text>
+    </g>
+
+    <g>
+      <rect x="34" y="272" width="118" height="118" rx="16" fill="url(#btnGrad)" stroke="#39ff8b" stroke-opacity=".42"/>
+      <text x="93" y="335" text-anchor="middle" font-family="ui-monospace,monospace" font-size="44" font-weight="700" fill="#8dffbe" opacity=".95">2</text>
+      <text x="93" y="364" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" font-weight="700" letter-spacing="2" fill="#7dffb6" opacity=".55">DIR</text>
+    </g>
+
+    <g>
+      <rect x="34" y="404" width="118" height="118" rx="16" fill="url(#btnGrad)" stroke="#39ff8b" stroke-opacity=".42"/>
+      <text x="93" y="467" text-anchor="middle" font-family="ui-monospace,monospace" font-size="44" font-weight="700" fill="#8dffbe" opacity=".95">3</text>
+      <text x="93" y="496" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" font-weight="700" letter-spacing="2" fill="#7dffb6" opacity=".55">MEIO</text>
+    </g>
+
+  <!-- setas + Enter -->
+  
+    <rect x="1084" y="253" width="48" height="48" rx="10" fill="url(#btnGrad)" stroke="#39ff8b" stroke-opacity=".40"/>
+    <text x="1108.0" y="285" text-anchor="middle" font-family="ui-monospace,monospace" font-size="17" font-weight="700" fill="#9dffc8">▲</text>
+
+    <rect x="1030" y="307" width="48" height="48" rx="10" fill="url(#btnGrad)" stroke="#39ff8b" stroke-opacity=".40"/>
+    <text x="1054.0" y="339" text-anchor="middle" font-family="ui-monospace,monospace" font-size="17" font-weight="700" fill="#9dffc8">◀</text>
+
+    <rect x="1084" y="307" width="48" height="48" rx="10" fill="url(#enterGrad)" stroke="#8dffbe" stroke-opacity=".62"/>
+    <text x="1108.0" y="338" text-anchor="middle" font-family="ui-monospace,monospace" font-size="21" font-weight="700" fill="#9dffc8">⏎</text>
+<text x="1108.0" y="349" text-anchor="middle" font-family="ui-monospace,monospace" font-size="6.5" letter-spacing="1" fill="#7dffb6" opacity=".55">ENTER</text>
+
+    <rect x="1138" y="307" width="48" height="48" rx="10" fill="url(#btnGrad)" stroke="#39ff8b" stroke-opacity=".40"/>
+    <text x="1162.0" y="339" text-anchor="middle" font-family="ui-monospace,monospace" font-size="17" font-weight="700" fill="#9dffc8">▶</text>
+
+    <rect x="1084" y="361" width="48" height="48" rx="10" fill="url(#btnGrad)" stroke="#39ff8b" stroke-opacity=".40"/>
+    <text x="1108.0" y="393" text-anchor="middle" font-family="ui-monospace,monospace" font-size="17" font-weight="700" fill="#9dffc8">▼</text>
+
+  <text x="1165" y="606" text-anchor="end" font-family="ui-monospace,monospace" font-size="9" letter-spacing="2" fill="#39ff8b" opacity=".28">KGF REMOTE v1.5</text>
+</svg>

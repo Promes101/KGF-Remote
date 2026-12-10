@@ -1,0 +1,367 @@
+package com.kgf.remote;
+
+import android.app.Activity;
+import android.content.pm.ActivityInfo;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Vibrator;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.WindowManager;
+import android.view.inputmethod.InputMethodManager;
+import android.webkit.JavascriptInterface;
+import android.webkit.WebChromeClient;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
+
+import org.json.JSONObject;
+
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.net.InetSocketAddress;
+import java.net.Socket;
+import java.nio.charset.StandardCharsets;
+
+public class MainActivity extends Activity {
+
+    private WebView web;
+    private volatile Socket socket;
+    private volatile BufferedWriter writer;
+    private volatile boolean connecting = false;
+    private volatile boolean authed = false;
+    private volatile boolean digitalMode = false;
+
+    public class Bridge {
+
+        @JavascriptInterface
+        public void connect(String host, int port, String token) {
+            startConnect(host, port, token);
+        }
+
+        @JavascriptInterface
+        public void send(String line) {
+            writeLine(line);
+        }
+
+        @JavascriptInterface
+        public void disconnect() {
+            closeSocket("closed", "Desconectado");
+        }
+
+        @JavascriptInterface
+        public void vibrate(int ms) {
+            try {
+                Vibrator v = (Vibrator) getSystemService(VIBRATOR_SERVICE);
+                if (v != null) v.vibrate(Math.max(1, Math.min(80, ms)));
+            } catch (Exception ignored) {
+            }
+        }
+
+        @JavascriptInterface
+        public String version() {
+            return "1.5";
+        }
+
+        @JavascriptInterface
+        public void setDigitalMode(final boolean on) {
+            digitalMode = on;
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    if (on) {
+                        setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
+                        hideSystemUi();
+                    } else {
+                        setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
+                        showSystemUi();
+                    }
+                }
+            });
+        }
+    }
+
+    private void hideSystemUi() {
+        View d = getWindow().getDecorView();
+        d.setSystemUiVisibility(
+                View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                        | View.SYSTEM_UI_FLAG_FULLSCREEN
+                        | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                        | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                        | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                        | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
+        if (Build.VERSION.SDK_INT >= 28) {
+            WindowManager.LayoutParams lp = getWindow().getAttributes();
+            lp.layoutInDisplayCutoutMode =
+                    WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+            getWindow().setAttributes(lp);
+        }
+    }
+
+    private void showSystemUi() {
+        View d = getWindow().getDecorView();
+        d.setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_STABLE);
+        if (Build.VERSION.SDK_INT >= 21) {
+            getWindow().setStatusBarColor(0xFF0B1220);
+            getWindow().setNavigationBarColor(0xFF0B1220);
+        }
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (digitalMode) {
+            if (web != null) {
+                web.evaluateJavascript(
+                        "window.androidBackPressed && window.androidBackPressed();", null);
+            }
+            return;
+        }
+        super.onBackPressed();
+    }
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        if (Build.VERSION.SDK_INT >= 21) {
+            getWindow().setStatusBarColor(0xFF0B1220);
+            getWindow().setNavigationBarColor(0xFF0B1220);
+        }
+
+        FrameLayout root = new FrameLayout(this);
+        root.setLayoutParams(new ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        root.setBackgroundColor(0xFF0B1220);
+
+        web = new WebView(this);
+        web.setLayoutParams(new ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        web.setBackgroundColor(0xFF0B1220);
+        web.setOverScrollMode(View.OVER_SCROLL_NEVER);
+
+        WebSettings s = web.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setAllowFileAccess(true);
+        s.setAllowContentAccess(true);
+        s.setSupportZoom(false);
+        s.setBuiltInZoomControls(false);
+        s.setDisplayZoomControls(false);
+        s.setMediaPlaybackRequiresUserGesture(false);
+        s.setTextZoom(100);
+        s.setUseWideViewPort(true);
+        s.setLoadWithOverviewMode(true);
+        s.setCacheMode(WebSettings.LOAD_NO_CACHE);
+
+        web.addJavascriptInterface(new Bridge(), "AndroidRemote");
+        web.setWebChromeClient(new WebChromeClient());
+        web.setWebViewClient(new WebViewClient() {
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                status("ready", "Pronto");
+            }
+        });
+
+        web.loadUrl("file:///android_asset/index.html");
+
+        root.addView(web);
+        setContentView(root);
+    }
+
+    private void startConnect(final String host, final int port, final String token) {
+        if (connecting || socket != null) return;
+        if (host == null || host.trim().isEmpty()) {
+            status("error", "Informe o IP do outro celular");
+            return;
+        }
+        connecting = true;
+        status("connecting", "Conectando a " + host + ":" + port);
+
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                Socket s = null;
+                try {
+                    s = new Socket();
+                    s.connect(new InetSocketAddress(host.trim(), port), 5000);
+                    s.setTcpNoDelay(true);
+                    s.setKeepAlive(true);
+
+                    BufferedWriter w = new BufferedWriter(
+                            new OutputStreamWriter(s.getOutputStream(), StandardCharsets.UTF_8));
+
+                    socket = s;
+                    writer = w;
+                    authed = false;
+
+                    if (token != null && !token.trim().isEmpty()) {
+                        JSONObject o = new JSONObject();
+                        o.put("t", "auth");
+                        o.put("token", token.trim());
+                        writeLine(o.toString());
+                    }
+
+                    final Socket fs = s;
+                    new Thread(new Runnable() {
+                        @Override
+                        public void run() {
+                            readLoop(fs);
+                        }
+                    }).start();
+
+                    startAuthTimeout(s, token);
+                    status("connecting", "Conectado. Aguardando o receptor…");
+                } catch (Exception e) {
+                    if (s != null) {
+                        try { s.close(); } catch (Exception ignored) {}
+                    }
+                    status("error", "Falha: " + shortError(e));
+                } finally {
+                    connecting = false;
+                }
+            }
+        }).start();
+    }
+
+    private void startAuthTimeout(final Socket s, final String token) {
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    Thread.sleep(4000);
+                } catch (InterruptedException e) {
+                    return;
+                }
+                if (socket == s && !authed) {
+                    if (token == null || token.trim().isEmpty()) {
+                        closeSocket("error", "Sem resposta: digite a senha que o receptor mostra");
+                    } else {
+                        closeSocket("error", "Sem resposta do receptor (senha ou porta?)");
+                    }
+                }
+            }
+        }).start();
+    }
+
+    private void readLoop(Socket s) {
+        try {
+            BufferedReader r = new BufferedReader(
+                    new InputStreamReader(s.getInputStream(), StandardCharsets.UTF_8));
+            String line;
+            while ((line = r.readLine()) != null) {
+                String t = null;
+                String msg = null;
+                boolean authOk = false;
+                try {
+                    JSONObject o = new JSONObject(line);
+                    t = o.optString("t", "");
+                    msg = o.optString("msg", "");
+                    authOk = o.optBoolean("auth", false);
+                } catch (Exception ignored) {
+                    if (line.contains("\"error\"")) {
+                        closeSocket("error", "Conexão recusada");
+                        return;
+                    }
+                    continue;
+                }
+
+                if ("error".equals(t)) {
+                    closeSocket("error", "senha".equals(msg)
+                            ? "Senha incorreta — veja a senha no receptor"
+                            : "Conexão recusada");
+                    return;
+                }
+                if ("ok".equals(t) || ("hello".equals(t) && authOk)) {
+                    authed = true;
+                    status("connected", "Conectado");
+                }
+            }
+        } catch (IOException ignored) {
+        }
+        if (socket == s) {
+            closeSocket("closed", "Conexão encerrada");
+        }
+    }
+
+    private void writeLine(String line) {
+        BufferedWriter w = writer;
+        if (w == null) {
+            status("error", "Não está conectado");
+            return;
+        }
+        synchronized (w) {
+            try {
+                w.write(line);
+                w.write("\n");
+                w.flush();
+            } catch (IOException e) {
+                closeSocket("error", "Conexão perdida");
+            }
+        }
+    }
+
+    private void closeSocket(String state, String msg) {
+        Socket s = socket;
+        BufferedWriter w = writer;
+        socket = null;
+        writer = null;
+        authed = false;
+        if (w != null) {
+            synchronized (w) {
+                try { w.flush(); } catch (IOException ignored) {}
+            }
+        }
+        if (s != null) {
+            try { s.close(); } catch (IOException ignored) {}
+        }
+        if (state != null) status(state, msg);
+    }
+
+    private void status(final String state, final String msg) {
+        final String js = "window.onRemoteStatus(" + JSONObject.quote(state) + ","
+                + JSONObject.quote(msg) + ");";
+        runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                if (web != null) {
+                    web.evaluateJavascript(js, null);
+                    if ("connected".equals(state) || "error".equals(state) || "closed".equals(state)) {
+                        // Fecha o teclado do sistema (Gboard) ao entrar/sair:
+                        // no controle remoto o teclado e o interno do app.
+                        try {
+                            InputMethodManager imm = (InputMethodManager)
+                                    getSystemService(INPUT_METHOD_SERVICE);
+                            if (imm != null) imm.hideSoftInputFromWindow(web.getWindowToken(), 0);
+                        } catch (Exception ignored) {
+                        }
+                        web.clearFocus();
+                    }
+                }
+            }
+        });
+    }
+
+    private String shortError(Exception e) {
+        String m = e.getMessage();
+        if (m == null) m = e.getClass().getSimpleName();
+        if (m.length() > 120) m = m.substring(0, 120);
+        return m;
+    }
+
+    @Override
+    protected void onDestroy() {
+        closeSocket(null, null);
+        if (web != null) {
+            try {
+                web.destroy();
+            } catch (Exception ignored) {
+            }
+        }
+        super.onDestroy();
+    }
+}

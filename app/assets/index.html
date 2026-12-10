@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>KGF Remote</title>
+<style>
+  :root {
+    --bg: #0b1220;
+    --panel: #111c2e;
+    --panel2: #16243a;
+    --line: #22344f;
+    --text: #e6eefc;
+    --muted: #8ba1bf;
+    --accent: #38bdf8;
+    --accent2: #22d3ee;
+    --ok: #34d399;
+    --bad: #fb7185;
+    --warn: #fbbf24;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: radial-gradient(1200px 600px at 50% -10%, #12263f 0%, var(--bg) 55%);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .screen {
+    position: fixed; inset: 0;
+    display: flex; flex-direction: column;
+    padding: calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));
+  }
+  .hidden { display: none !important; }
+
+  /* ---------- connect ---------- */
+  #connect { overflow-y: auto; justify-content: center; align-items: center; }
+  .card {
+    width: 100%; max-width: 460px;
+    background: linear-gradient(180deg, var(--panel2), var(--panel));
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 22px 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.45);
+  }
+  .logo {
+    width: 68px; height: 68px; border-radius: 18px;
+    background: radial-gradient(circle at 30% 25%, #67e8f9, #0ea5e9 55%, #1d4ed8);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 22px; color: #04121f;
+    margin-bottom: 14px;
+    box-shadow: 0 10px 30px rgba(56,189,248,.35);
+  }
+  h1 { margin: 0 0 6px; font-size: 24px; letter-spacing: .2px; }
+  .sub { margin: 0 0 18px; color: var(--muted); font-size: 14px; line-height: 1.45; }
+  .ver { margin: -8px 0 14px; color: #5f7899; font-size: 12px; }
+  label { display: block; font-size: 12px; color: var(--muted); margin: 12px 0 6px; text-transform: uppercase; letter-spacing: .8px; }
+  input[type=text], input[type=number], input[type=password] {
+    width: 100%; padding: 13px 14px;
+    background: #0a1322; color: var(--text);
+    border: 1px solid var(--line); border-radius: 12px;
+    font-size: 16px; outline: none;
+  }
+  input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56,189,248,.15); }
+  .btn {
+    border: 1px solid var(--line);
+    background: var(--panel2);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn.on { background: linear-gradient(180deg, #38bdf8, #0284c7); color: #04121f; border-color: #0ea5e9; }
+  .btn.primary {
+    width: 100%; margin-top: 18px; padding: 15px;
+    background: linear-gradient(180deg, #38bdf8, #0284c7);
+    border-color: #0ea5e9; color: #04121f; font-size: 17px;
+    box-shadow: 0 10px 30px rgba(2,132,199,.35);
+  }
+  .status { margin-top: 14px; font-size: 14px; color: var(--muted); text-align: center; min-height: 20px; }
+  .status.ok { color: var(--ok); }
+  .status.bad { color: var(--bad); }
+  .status.warn { color: var(--warn); }
+  .row { display: flex; gap: 10px; }
+  .row > * { flex: 1; }
+  details { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 12px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+  summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+  code { background: #0a1322; border: 1px solid var(--line); border-radius: 6px; padding: 1px 5px; font-size: 12px; color: #bae6fd; }
+
+  /* ---------- remote (cyber / tela única) ---------- */
+  #remote {
+    padding: calc(8px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left));
+    gap: clamp(6px, 1.2vh, 10px);
+    background: radial-gradient(1000px 600px at 50% 50%, #05150d 0%, #010604 58%, #000 100%);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: #6dffab;
+    user-select: none; -webkit-user-select: none;
+  }
+  header {
+    display: flex; align-items: center; gap: 8px;
+    padding: 0 2px; flex: none;
+  }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #ff5b6e; box-shadow: 0 0 10px currentColor; flex: none; }
+  .dot.on { background: #39ff8b; box-shadow: 0 0 12px #39ff8b; }
+  #connLabel { color: rgba(157,255,196,.7); font-size: 11px; letter-spacing: .08em; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  header .btn {
+    padding: 8px 11px; font-size: 12px; font-weight: 700;
+    border-radius: 10px;
+    border: 1px solid rgba(57,255,139,.35);
+    background: rgba(6,24,15,.75);
+    color: #79ffb4; font-family: inherit;
+    text-shadow: 0 0 8px rgba(57,255,139,.45);
+    box-shadow: inset 0 0 12px rgba(0,255,120,.05);
+  }
+  header .btn:active, header .btn.on { background: rgba(20,70,45,.9); border-color: rgba(140,255,195,.8); color: #d2ffe3; }
+
+  .ctrl-main {
+    flex: 1; min-height: 0;
+    display: flex; align-items: stretch;
+    gap: clamp(8px, 1.4vw, 16px);
+  }
+
+  /* ---------- teclado interno ---------- */
+  #kb {
+    flex: none;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.07), transparent 26%),
+      linear-gradient(180deg, #232830 0%, #161a21 48%, #0b0e13 100%);
+    border: 1px solid #333b47;
+    border-radius: 16px 16px 12px 12px;
+    padding: 8px 6px 9px;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.10),
+      inset 0 -1px 0 rgba(255,255,255,.03),
+      0 -14px 34px rgba(0,0,0,.5);
+    user-select: none; -webkit-user-select: none;
+  }
+  .kbd-body { display: flex; flex-direction: column; gap: 6px; }
+  .kbd-row { display: flex; gap: 5px; }
+  .key {
+    flex: 1 1 0; min-width: 0; height: 44px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    border-radius: 7px;
+    border: 1px solid #05070a;
+    background: linear-gradient(180deg, #404752 0%, #2d333c 46%, #232830 100%);
+    color: #eef4ff;
+    font-size: 16px; font-weight: 650; line-height: 1;
+    text-shadow: 0 1px 0 rgba(0,0,0,.85);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.22),
+      inset 0 -3px 0 rgba(0,0,0,.55),
+      0 2px 4px rgba(0,0,0,.5);
+    transition: transform .05s ease, filter .05s ease;
+    user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+    touch-action: none;
+  }
+  .key .ksub {
+    position: absolute; top: 3px; right: 5px;
+    font-size: 9px; font-weight: 600; color: #93a4bd; text-shadow: none;
+  }
+  .key.special {
+    background: linear-gradient(180deg, #313741 0%, #242a32 50%, #1a1e25 100%);
+    color: #a9b9cf; font-size: 12px;
+  }
+  .key.fn {
+    background: linear-gradient(180deg, #27313c, #1a2129);
+    color: #8fb2d8; font-size: 12px; font-weight: 700;
+  }
+  .key.mod { font-size: 12px; color: #9fd0f5; }
+  .key.space { flex-grow: 3.4; font-size: 10px; color: #8194ac; letter-spacing: 1.5px; text-transform: uppercase; }
+  .key.on {
+    background: linear-gradient(180deg, #38bdf8, #0284c7);
+    color: #04121f; border-color: #0ea5e9; text-shadow: none;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 1px 3px rgba(0,0,0,.5);
+  }
+  .key.dead { color: #fbbf24; }
+  .key.dead.on {
+    background: linear-gradient(180deg, #fbbf24, #d97706);
+    color: #1a1200; border-color: #f59e0b; text-shadow: none;
+  }
+  .key.pressed { transform: translateY(1.5px); filter: brightness(1.32); box-shadow: inset 0 2px 4px rgba(0,0,0,.6); }
+
+  header #btnSound { padding: 8px 10px; font-size: 15px; }
+
+  /* ---------- teclado tela cheia ---------- */
+  #kb .kb-top { display: none; }
+  body.kbopen #remote .ctrl-main { display: none !important; }
+  body.kbopen #remote header { display: none !important; }
+  body.kbopen #remote { padding: 0; }
+  body.kbopen { background: #000; }
+  body.kbopen #kb {
+    position: fixed; inset: 0; z-index: 60;
+    display: flex; flex-direction: column;
+    border: 0; border-radius: 0;
+    padding: calc(6px + env(safe-area-inset-top)) calc(6px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(6px + env(safe-area-inset-left));
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.06), transparent 24%),
+      linear-gradient(180deg, #1c2128 0%, #10141a 52%, #05070a 100%);
+  }
+  body.kbopen #kb .kb-top {
+    display: flex; justify-content: center; flex: none;
+    padding: 0 0 8px;
+  }
+  body.kbopen #kbClose {
+    padding: 8px 20px; border-radius: 10px;
+    font-size: 11px; font-weight: 700; letter-spacing: .16em;
+    color: #ffb9c2; background: rgba(40,8,14,.8);
+    border: 1px solid rgba(255,91,110,.5);
+  }
+  body.kbopen .kbd-body { flex: 1; min-height: 0; gap: clamp(4px, .9vh, 9px); }
+  body.kbopen .kbd-row { flex: 1; min-height: 0; gap: clamp(3px, .8vw, 7px); }
+  body.kbopen .key {
+    height: auto;
+    border-radius: clamp(6px, 1.2vw, 14px);
+    font-size: clamp(15px, 5.2vmin, 36px);
+  }
+  body.kbopen .key.special, body.kbopen .key.fn, body.kbopen .key.mod, body.kbopen .key.space {
+    font-size: clamp(11px, 3vmin, 21px);
+  }
+  body.kbopen .key .ksub { font-size: clamp(8px, 1.9vmin, 13px); }
+  #digArea {
+    position: relative; flex: 1 1 auto; min-width: 0;
+    border: 1px solid rgba(57,255,139,.35);
+    border-radius: 16px; overflow: hidden;
+    background: #010604;
+    box-shadow: inset 0 0 70px rgba(0,255,120,.07), 0 0 26px rgba(0,255,120,.10);
+    touch-action: none;
+    -webkit-touch-callout: none;
+  }
+  #digArea::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px);
+    opacity: .45;
+  }
+  #matrix, #digMask { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #digMask { opacity: .16; mix-blend-mode: screen; pointer-events: none; animation: maskPulse 5.5s ease-in-out infinite; }
+  @keyframes maskPulse { 0%, 100% { opacity: .10; } 50% { opacity: .24; } }
+
+  #ret { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .13s; }
+  #ret.show { opacity: 1; }
+  #ret .ln { position: absolute; }
+  #ret .v {
+    top: 0; bottom: 0; width: 1px; left: 0;
+    background: linear-gradient(180deg, rgba(57,255,139,0), rgba(57,255,139,.75) 18%, rgba(57,255,139,.75) 82%, rgba(57,255,139,0));
+    box-shadow: 0 0 8px rgba(57,255,139,.75);
+  }
+  #ret .h {
+    left: 0; right: 0; height: 1px; top: 0;
+    background: linear-gradient(90deg, rgba(57,255,139,0), rgba(57,255,139,.75) 18%, rgba(57,255,139,.75) 82%, rgba(57,255,139,0));
+    box-shadow: 0 0 8px rgba(57,255,139,.75);
+  }
+  #ret .ring {
+    position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px;
+    border: 1px solid rgba(120,255,180,.9); border-radius: 50%;
+    box-shadow: 0 0 14px rgba(57,255,139,.55), inset 0 0 10px rgba(57,255,139,.2);
+  }
+  #ret .dot {
+    position: absolute; width: 6px; height: 6px; margin: -3px 0 0 -3px;
+    border-radius: 50%; background: #c9ffdf;
+    box-shadow: 0 0 12px #39ff8b, 0 0 3px #fff;
+  }
+  #digCoord {
+    position: absolute; top: 8px; left: 10px;
+    font-size: 11px; letter-spacing: .16em;
+    color: rgba(157,255,196,.75); text-shadow: 0 0 8px rgba(57,255,139,.7);
+    opacity: 0; transition: opacity .13s; pointer-events: none;
+  }
+  #digHint {
+    position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%);
+    width: max-content; max-width: 94%;
+    font-size: 9px; line-height: 1.5; letter-spacing: .1em; text-align: center;
+    color: rgba(157,255,196,.5);
+    pointer-events: none; transition: opacity .8s;
+  }
+  #digHint.fade { opacity: 0; }
+
+  #digLeft {
+    flex: none; width: 120px;
+    width: clamp(64px, min(15vw, 26vh), 120px);
+    align-self: center; display: flex; flex-direction: column;
+    gap: clamp(6px, 1.2vh, 12px);
+  }
+  #digPad {
+    flex: none; align-self: center;
+    width: 240px; height: 240px;
+    width: clamp(140px, min(30vw, 60vh), 280px);
+    height: clamp(140px, min(30vw, 60vh), 280px);
+    display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
+    gap: clamp(6px, 1.1vh, 11px);
+  }
+  .dbtn {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    width: 100%; height: 100%; padding: 0;
+    border: 1px solid rgba(57,255,139,.38);
+    border-radius: 14px;
+    background:
+      linear-gradient(180deg, rgba(57,255,139,.10), rgba(57,255,139,0) 46%),
+      linear-gradient(180deg, #081a10 0%, #020a06 100%);
+    color: #79ffb4; font-family: inherit; font-size: clamp(14px, 2.4vh, 21px);
+    font-weight: 700; line-height: 1;
+    text-shadow: 0 0 10px rgba(57,255,139,.6);
+    box-shadow: inset 0 0 18px rgba(0,255,120,.06), 0 3px 0 #010402, 0 0 16px rgba(0,255,120,.08);
+    touch-action: none; -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+  }
+  .dbtn small { font-size: 9px; letter-spacing: .16em; color: rgba(121,255,180,.55); font-weight: 600; text-shadow: none; }
+  .dbtn.press, .dbtn:active {
+    border-color: rgba(140,255,195,.95);
+    background: linear-gradient(180deg, #123a22, #06170d);
+    color: #d2ffe3;
+    box-shadow: inset 0 0 30px rgba(57,255,139,.30), 0 0 24px rgba(57,255,139,.40);
+    transform: translateY(1px);
+  }
+  #digLeft .dbtn { aspect-ratio: 1 / 1; height: auto; }
+  @supports not (aspect-ratio: 1 / 1) { #digLeft .dbtn { height: clamp(64px, 12vh, 96px); } }
+  #digPad .enter {
+    border-color: rgba(140,255,195,.6);
+    background: linear-gradient(180deg, #0d2c1b, #04130a);
+    font-size: clamp(18px, 3vh, 26px);
+  }
+
+  .toast {
+    position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(20px);
+    background: #0a1322; color: var(--text);
+    border: 1px solid var(--line); border-radius: 12px;
+    padding: 11px 16px; font-size: 13px;
+    opacity: 0; pointer-events: none; transition: .2s;
+    max-width: 90vw; text-align: center; z-index: 50;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .toast.bad { border-color: var(--bad); color: #fecdd3; }
+</style>
+</head>
+<body>
+
+<!-- ============ CONNECT ============ -->
+<div id="connect" class="screen">
+  <div class="card">
+    <div class="logo">KGF</div>
+    <h1>KGF Remote</h1>
+    <p class="sub">Use este celular como <b>mouse e teclado</b> do outro celular, controlando o Termux:X11 por Wi-Fi.</p>
+    <p class="ver" id="ver"></p>
+
+    <label for="host">IP do outro celular</label>
+    <input id="host" type="text" inputmode="decimal" placeholder="192.168.1.23" autocomplete="off" autocapitalize="off" spellcheck="false">
+
+    <div class="row">
+      <div>
+        <label for="port">Porta</label>
+        <input id="port" type="number" value="8765" inputmode="numeric">
+      </div>
+      <div>
+        <label for="token">Senha (a do receptor)</label>
+        <input id="token" type="password" placeholder="4 dígitos" autocomplete="off">
+      </div>
+    </div>
+
+    <label for="sens">Sensibilidade do mouse: <span id="sensVal">3.0</span>x</label>
+    <input id="sens" type="range" min="0.6" max="10" step="0.1" value="3.0" style="width:100%">
+
+    <button id="btnConnect" class="btn primary">Conectar</button>
+    <div id="status" class="status">Desconectado</div>
+
+    <details>
+      <summary>Como configurar o outro celular</summary>
+      <p>No Termux do celular que tem o desktop (Termux:X11), rode:</p>
+      <p><code>pkg install x11-repo xdotool python</code></p>
+      <p><code>bash start-receiver.sh</code></p>
+      <p>Ele mostra o <b>IP</b> e a <b>senha</b>. Digite os dois aqui e toque em Conectar. A senha é obrigatória, a menos que o receptor seja iniciado com <code>--no-token</code>.</p>
+      <p>Os dois celulares precisam estar na mesma rede: um pode ligar o <b>roteador Wi-Fi (hotspot)</b> e o outro conectar nele.</p>
+    </details>
+  </div>
+</div>
+
+<!-- ============ REMOTE (tela única) ============ -->
+<div id="remote" class="screen hidden">
+  <header>
+    <span id="dot" class="dot"></span>
+    <span id="connLabel">—</span>
+    <button id="btnSound" class="btn">🔊</button>
+    <button id="btnKeys" class="btn">Teclado</button>
+    <button id="btnDisc" class="btn">Sair</button>
+  </header>
+
+  <div class="ctrl-main">
+    <div id="digLeft">
+      <button class="dbtn" data-mb="1"><span>1</span><small>ESQ</small></button>
+      <button class="dbtn" data-mb="3"><span>2</span><small>DIR</small></button>
+      <button class="dbtn" data-mb="2"><span>3</span><small>MEIO</small></button>
+    </div>
+
+    <div id="digArea">
+      <canvas id="matrix"></canvas>
+      <canvas id="digMask"></canvas>
+      <div id="ret">
+        <i class="ln v"></i><i class="ln h"></i>
+        <i class="ring"></i><i class="dot"></i>
+      </div>
+      <div id="digCoord">X 0000 · Y 0000</div>
+      <div id="digHint">ARRASTE = MOVER · TOQUE = CLIQUE · 2 DEDOS = ROLAGEM</div>
+    </div>
+
+    <div id="digPad">
+      <button class="dbtn arrow" data-dir="Up" style="grid-area:1/2"><span>▲</span></button>
+      <button class="dbtn arrow" data-dir="Left" style="grid-area:2/1"><span>◀</span></button>
+      <button class="dbtn enter" data-enter="1" style="grid-area:2/2"><span>⏎</span><small>ENTER</small></button>
+      <button class="dbtn arrow" data-dir="Right" style="grid-area:2/3"><span>▶</span></button>
+      <button class="dbtn arrow" data-dir="Down" style="grid-area:3/2"><span>▼</span></button>
+    </div>
+  </div>
+
+  <div id="kb" class="hidden">
+    <div class="kb-top"><button id="kbClose" class="btn">✕ SAIR DO TECLADO</button></div>
+    <div class="kbd-body" id="kbdBody"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var $ = function (id) { return document.getElementById(id); };
+  var bridge = window.AndroidRemote;
+
+  var connected = false;
+  var sens = 3.0;
+  var addr = "";
+
+  /* ---------------- helpers ---------------- */
+  var pendText = "";
+  var pendTimer = null;
+  function rawSend(o) {
+    if (!connected || !bridge) return;
+    try { bridge.send(JSON.stringify(o)); } catch (e) {}
+  }
+  // Agrupa caracteres digitados e envia em um único "type" (menos processos
+  // no receptor). Qualquer outra tecla (Enter, Ctrl, setas…) esvazia antes,
+  // preservando a ordem.
+  function flushText() {
+    if (pendTimer) { clearTimeout(pendTimer); pendTimer = null; }
+    if (!pendText) return;
+    var s = pendText;
+    pendText = "";
+    rawSend({ t: "type", s: s });
+  }
+  function send(o) {
+    if (o && o.t === "type") {
+      pendText += String(o.s == null ? "" : o.s).slice(0, 600);
+      if (!pendTimer) pendTimer = setTimeout(flushText, 60);
+      return;
+    }
+    flushText();
+    rawSend(o);
+  }
+  function vib(ms) {
+    try { if (bridge) bridge.vibrate(ms); } catch (e) {}
+  }
+  function toast(msg, bad) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.className = "toast show" + (bad ? " bad" : "");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { t.className = "toast"; }, 2200);
+  }
+  function setStatus(text, cls) {
+    var el = $("status");
+    el.textContent = text;
+    el.className = "status" + (cls ? " " + cls : "");
+  }
+  function savePrefs() {
+    try {
+      localStorage.setItem("kgf.host", $("host").value.trim());
+      localStorage.setItem("kgf.port", $("port").value.trim());
+      localStorage.setItem("kgf.token", $("token").value);
+      localStorage.setItem("kgf.sens", String(sens));
+    } catch (e) {}
+  }
+  function loadPrefs() {
+    try {
+      var h = localStorage.getItem("kgf.host") || "";
+      var p = localStorage.getItem("kgf.port") || "8765";
+      var tk = localStorage.getItem("kgf.token") || "";
+      var s = parseFloat(localStorage.getItem("kgf.sens") || "3.0");
+      $("host").value = h;
+      $("port").value = p;
+      $("token").value = tk;
+      if (!isNaN(s)) { sens = Math.min(10, Math.max(0.6, s)); }
+      $("sens").value = String(sens);
+      $("sensVal").textContent = sens.toFixed(1);
+    } catch (e) {}
+  }
+
+  /* ---------------- connection ---------------- */
+  $("btnConnect").addEventListener("click", function () {
+    if (!bridge) {
+      setStatus("Abra dentro do app KGF Remote (Sem ponte Android).", "bad");
+      return;
+    }
+    var host = $("host").value.trim();
+    var port = parseInt($("port").value, 10) || 8765;
+    if (!host) { setStatus("Digite o IP do outro celular", "bad"); return; }
+    if (host.indexOf(".") < 0) { setStatus("IP inválido. Exemplo: 192.168.1.23", "bad"); return; }
+    savePrefs();
+    addr = host + ":" + port;
+    setStatus("Conectando…", "warn");
+    bridge.connect(host, port, $("token").value);
+  });
+
+  window.onRemoteStatus = function (state, msg) {
+    if (state === "connected") {
+      connected = true;
+      $("dot").className = "dot on";
+      $("connLabel").textContent = addr;
+      $("connect").classList.add("hidden");
+      $("remote").classList.remove("hidden");
+      try { if (document.activeElement) document.activeElement.blur(); } catch (e) {}
+      resetMods(false);
+      enterDigitalMode();
+      toast("Conectado");
+    } else if (state === "connecting") {
+      setStatus(msg || "Conectando…", "warn");
+    } else if (state === "error" || state === "closed") {
+      connected = false;
+      closeKbd();
+      exitDigitalMode();
+      $("dot").className = "dot";
+      $("remote").classList.add("hidden");
+      $("connect").classList.remove("hidden");
+      setStatus(msg || "Desconectado", "bad");
+      toast(msg || "Desconectado", true);
+      resetMods(false);
+    }
+  };
+
+  $("btnDisc").addEventListener("click", function () {
+    flushText();
+    exitDigitalMode();
+    resetMods(true);
+    closeKbd();
+    connected = false;
+    try { if (bridge) bridge.disconnect(); } catch (e) {}
+    $("remote").classList.add("hidden");
+    $("connect").classList.remove("hidden");
+    setStatus("Desconectado");
+  });
+
+  /* ---------------- mouse: movimento relativo ---------------- */
+  var accX = 0, accY = 0, raf = false;
+
+  function flushMove() {
+    raf = false;
+    var x = Math.round(accX), y = Math.round(accY);
+    accX -= x; accY -= y;
+    if (x || y) send({ t: "move", dx: x, dy: y });
+  }
+  function sendMove(dx, dy) {
+    accX += dx * sens;
+    accY += dy * sens;
+    if (accX > 90 || accX < -90 || accY > 90 || accY < -90) {
+      var x = Math.round(accX), y = Math.round(accY);
+      accX -= x; accY -= y;
+      send({ t: "move", dx: x, dy: y });
+      return;
+    }
+    if (!raf) { raf = true; requestAnimationFrame(flushMove); }
+  }
+  function avgY(touches) {
+    var a = 0;
+    for (var i = 0; i < touches.length; i++) a += touches[i].clientY;
+    return a / touches.length;
+  }
+
+  /* ---------------- teclado interno (sem Gboard) ---------------- */
+  var kb = $("kb");
+  var kbdBody = $("kbdBody");
+  var layer = "abc";
+  var shift = false;
+  var caps = false;
+  var shiftAt = 0;
+  var pendingAccent = "";
+  var mods = { ctrl: false, alt: false, super: false };
+  var soundOn = true;
+  try { soundOn = localStorage.getItem("kgf.sound") !== "0"; } catch (e) {}
+
+  var DEAD = { "´": 1, "`": 1, "^": 1, "~": 1, "¨": 1 };
+  var ACCENTS = {
+    "´": { a: "á", e: "é", i: "í", o: "ó", u: "ú", y: "ý", c: "ć", n: "ń" },
+    "`": { a: "à", e: "è", i: "ì", o: "ò", u: "ù" },
+    "^": { a: "â", e: "ê", i: "î", o: "ô", u: "û" },
+    "~": { a: "ã", e: "ẽ", i: "ĩ", o: "õ", u: "ũ", n: "ñ" },
+    "¨": { a: "ä", e: "ë", i: "ï", o: "ö", u: "ü", y: "ÿ" }
+  };
+  var KSYM = {
+    " ": "space", ",": "comma", ".": "period", "/": "slash",
+    "\\": "backslash", ";": "semicolon", "'": "apostrophe",
+    "[": "bracketleft", "]": "bracketright", "`": "grave",
+    "-": "minus", "=": "equal", "~": "asciitilde", "!": "exclam",
+    "@": "at", "#": "numbersign", "$": "dollar", "%": "percent",
+    "^": "asciicircum", "&": "ampersand", "*": "asterisk",
+    "(": "parenleft", ")": "parenright", "_": "underscore",
+    "+": "plus", "{": "braceleft", "}": "braceright", "|": "bar",
+    ":": "colon", "\"": "quotedbl", "<": "less", ">": "greater",
+    "?": "question", "°": "degree", "¨": "diaeresis"
+  };
+
+  /* --- som das teclas (extraído de som_de_teclado.mp3) --- */
+  var sndPool = [], sndI = 0;
+  (function () {
+    var files = ["snd/click1.mp3", "snd/click2.mp3", "snd/click3.mp3"];
+    for (var i = 0; i < files.length; i++) {
+      for (var j = 0; j < 2; j++) {
+        try {
+          var a = new Audio(files[i]);
+          a.preload = "auto";
+          a.volume = 0.6;
+          sndPool.push(a);
+        } catch (e) {}
+      }
+    }
+  })();
+
+  function playClick(deep) {
+    if (!soundOn || !sndPool.length) return;
+    var a = sndPool[sndI++ % sndPool.length];
+    try {
+      a.pause();
+      a.currentTime = 0;
+      a.playbackRate = (deep ? 0.8 : 0.95) + Math.random() * 0.1;
+      a.volume = Math.min(1, (deep ? 0.55 : 0.45) + Math.random() * 0.2);
+      var p = a.play();
+      if (p && p.catch) p.catch(function () {});
+    } catch (e) {}
+  }
+
+  var btnSound = $("btnSound");
+  function paintSound() {
+    btnSound.textContent = soundOn ? "🔊" : "🔇";
+    btnSound.className = "btn" + (soundOn ? " on" : "");
+  }
+  paintSound();
+  btnSound.addEventListener("click", function () {
+    soundOn = !soundOn;
+    paintSound();
+    try { localStorage.setItem("kgf.sound", soundOn ? "1" : "0"); } catch (e) {}
+    if (soundOn) playClick(false);
+  });
+
+  /* --- layout --- */
+  function L(c, s, hint) { return { c: c, s: s || "", hint: !!hint }; }
+  function K(name, label, cls, w) {
+    return { k: name, label: label || name, cls: cls || "special", w: w || 1 };
+  }
+  function letters(s) {
+    var a = [];
+    for (var i = 0; i < s.length; i++) a.push(L(s.charAt(i), s.charAt(i).toUpperCase()));
+    return a;
+  }
+  var KBD = {
+    abc: [
+      letters("qwertyuiop").concat([{ k: "BackSpace", label: "⌫", cls: "special", w: 1.35, repeat: true }]),
+      letters("asdfghjkl").concat([L("ç", "Ç"), K("Return", "⏎", "special", 1.35)]),
+      [{ a: "shift", label: "⇧", cls: "mod", w: 1.35 }]
+        .concat(letters("zxcvbnm"))
+        .concat([L(",", "<", 1), L(".", ">", 1), L("/", "?", 1), L("´", "`")]),
+      []
+    ],
+    sym: [
+      [L("1", "!", 1), L("2", "@", 1), L("3", "#", 1), L("4", "$", 1),
+       L("5", "%", 1), L("6", "¨", 1), L("7", "&", 1), L("8", "*", 1),
+       L("9", "(", 1), L("0", ")", 1), { k: "BackSpace", label: "⌫", cls: "special", w: 1.35, repeat: true }],
+      [L("-", "_", 1), L("=", "+", 1), L("[", "{", 1), L("]", "}", 1),
+       L("\\", "|", 1), L(";", ":", 1), L("'", "\"", 1), L("`", "~", 1),
+       L("~", "^", 1), L("^", "°", 1), K("Return", "⏎", "special", 1.35)],
+      [{ a: "shift", label: "⇧", cls: "mod", w: 1.35 },
+       L(",", "<", 1), L(".", ">", 1), L("/", "?", 1), L(":", ";", 1),
+       L("¨", "´", 1), L("_", "-", 1), L("+", "=", 1), L("!", "¡", 1),
+       L("?", "¿", 1)],
+      []
+    ],
+    fn: [
+      [K("F1", "F1", "fn"), K("F2", "F2", "fn"), K("F3", "F3", "fn"),
+       K("F4", "F4", "fn"), K("F5", "F5", "fn"), K("F6", "F6", "fn"),
+       K("F7", "F7", "fn"), K("F8", "F8", "fn")],
+      [K("F9", "F9", "fn"), K("F10", "F10", "fn"), K("F11", "F11", "fn"),
+       K("F12", "F12", "fn"), K("Escape", "Esc"), K("Tab", "Tab"),
+       K("Delete", "Del"), K("Print", "PrtSc"),
+       { k: "BackSpace", label: "⌫", cls: "special", w: 1, repeat: true }],
+      [K("Home", "Home"), K("End", "End"), K("Prior", "PgUp"),
+       K("Next", "PgDn"), K("Insert", "Ins"), K("Left", "←"),
+       K("Up", "↑"), K("Down", "↓"), K("Right", "→")],
+      []
+    ]
+  };
+
+  function bottomRow() {
+    var left = (layer === "abc")
+      ? { a: "layer", to: "sym", label: "123", cls: "fn" }
+      : { a: "layer", to: "abc", label: "ABC", cls: "fn" };
+    var right = (layer === "fn")
+      ? { a: "layer", to: "abc", label: "ABC", cls: "fn" }
+      : { a: "layer", to: "fn", label: "Fn", cls: "fn" };
+    return [
+      left,
+      { a: "mod", m: "ctrl", label: "Ctrl", cls: "mod" },
+      { a: "mod", m: "alt", label: "Alt", cls: "mod" },
+      { a: "mod", m: "super", label: "⊞", cls: "mod" },
+      { c: " ", label: "espaço", cls: "space", deep: true },
+      right
+    ];
+  }
+
+  function makeKey(k) {
+    var el = document.createElement("div");
+    el.className = "key" + (k.cls ? " " + k.cls : "");
+    if (k.w) el.style.flexGrow = String(k.w);
+    if (k.a) el.setAttribute("data-a", k.a);
+    if (k.to) el.setAttribute("data-to", k.to);
+    if (k.m) el.setAttribute("data-m", k.m);
+    if (k.k) el.setAttribute("data-k", k.k);
+    if (k.repeat) el.setAttribute("data-repeat", "1");
+    if (k.deep) el.setAttribute("data-deep", "1");
+    if (k.c !== undefined) {
+      el.setAttribute("data-c", k.c);
+      el.setAttribute("data-s", k.s || "");
+      if (DEAD[k.c]) el.className += " dead";
+    }
+
+    var main = document.createElement("span");
+    if (k.a === "shift") {
+      main.textContent = "⇧";
+      if (shift || caps) el.classList.add("on");
+      if (caps) el.classList.add("lock");
+    } else if (k.a === "mod") {
+      main.textContent = k.label;
+      if (mods[k.m]) el.classList.add("on");
+    } else if (k.c !== undefined) {
+      var up = shift || caps;
+      var txt = (up && k.s) ? k.s : k.c;
+      main.textContent = (k.c === " ") ? "espaço" : txt;
+      if (k.hint && k.s && !up) {
+        var sub = document.createElement("span");
+        sub.className = "ksub";
+        sub.textContent = k.s;
+        el.appendChild(sub);
+      }
+      if (pendingAccent && k.c === pendingAccent) el.classList.add("on");
+    } else {
+      main.textContent = k.label || k.k || "";
+    }
+    el.appendChild(main);
+    return el;
+  }
+
+  function renderKbd() {
+    if (!kbdBody) return;
+    kbdBody.innerHTML = "";
+    var rows = KBD[layer] || KBD.abc;
+    for (var r = 0; r < 4; r++) {
+      var keys = (r < 3) ? rows[r] : bottomRow();
+      var rowEl = document.createElement("div");
+      rowEl.className = "kbd-row";
+      for (var i = 0; i < keys.length; i++) rowEl.appendChild(makeKey(keys[i]));
+      kbdBody.appendChild(rowEl);
+    }
+  }
+
+  function activeMods() {
+    var a = [];
+    if (mods.ctrl) a.push("ctrl");
+    if (mods.alt) a.push("alt");
+    if (mods.super) a.push("super");
+    return a;
+  }
+
+  function resetMods(doSend) {
+    for (var m in mods) {
+      if (mods[m]) {
+        if (doSend) send({ t: "ku", k: m });
+        mods[m] = false;
+      }
+    }
+  }
+
+  function releaseAccent() {
+    if (pendingAccent) {
+      pendingAccent = "";
+      renderKbd();
+    }
+  }
+
+  function composeAccent(accent, base) {
+    var m = ACCENTS[accent];
+    if (!m) return "";
+    var low = base.toLowerCase();
+    var out = m[low];
+    if (!out) return "";
+    if (base !== low) out = out.toUpperCase();
+    return out;
+  }
+
+  function keysymFor(c) {
+    if (/^[A-Za-z0-9]$/.test(c)) return c;
+    return KSYM[c] || "";
+  }
+
+  function inputChar(c) {
+    var modList = activeMods();
+    if (!modList.length) {
+      if (DEAD[c] && !pendingAccent) {
+        pendingAccent = c;
+        renderKbd();
+        return;
+      }
+      if (pendingAccent) {
+        if (c === pendingAccent) {
+          send({ t: "type", s: c });
+          releaseAccent();
+          return;
+        }
+        var comp = composeAccent(pendingAccent, c);
+        if (comp) {
+          send({ t: "type", s: comp });
+          releaseAccent();
+          return;
+        }
+        send({ t: "type", s: pendingAccent + c });
+        releaseAccent();
+        return;
+      }
+      if (DEAD[c]) {
+        pendingAccent = c;
+        renderKbd();
+        return;
+      }
+      send({ t: "type", s: c });
+      return;
+    }
+
+    releaseAccent();
+    var ks = keysymFor(c);
+    if (!ks) {
+      resetMods(true);
+      send({ t: "type", s: c });
+      return;
+    }
+    send({ t: "key", k: modList.concat([ks]).join("+") });
+  }
+
+  function pressKeyName(name) {
+    var modList = activeMods();
+    send({
+      t: "key",
+      k: modList.length ? modList.concat([name]).join("+") : name
+    });
+  }
+
+  function tapShift() {
+    var now = Date.now();
+    if (now - shiftAt < 340) {
+      caps = !caps;
+      shift = false;
+    } else if (caps) {
+      caps = false;
+      shift = false;
+    } else {
+      shift = !shift;
+    }
+    shiftAt = now;
+    vib(6);
+    renderKbd();
+  }
+
+  function setLayer(l) {
+    layer = l;
+    shift = false;
+    pendingAccent = "";
+    vib(6);
+    renderKbd();
+  }
+
+  function pressEl(el, quiet) {
+    var act = el.getAttribute("data-a");
+    playClick(el.getAttribute("data-deep") === "1");
+    if (!quiet) vib(5);
+
+    if (act === "shift") { tapShift(); return; }
+    if (act === "layer") { setLayer(el.getAttribute("data-to")); return; }
+    if (act === "mod") {
+      var m = el.getAttribute("data-m");
+      mods[m] = !mods[m];
+      send({ t: mods[m] ? "kd" : "ku", k: m });
+      renderKbd();
+      return;
+    }
+
+    var kname = el.getAttribute("data-k");
+    if (kname) {
+      if (pendingAccent && (kname === "BackSpace" || kname === "Escape" || kname === "Tab")) {
+        releaseAccent();
+        if (kname === "BackSpace") return;
+      }
+      pressKeyName(kname);
+      if (shift && !caps) { shift = false; renderKbd(); }
+      return;
+    }
+
+    var c = el.getAttribute("data-c");
+    if (c === null) return;
+    var s = el.getAttribute("data-s");
+    var out = ((shift || caps) && s) ? s : c;
+    inputChar(out);
+    if (shift && !caps) { shift = false; renderKbd(); }
+  }
+
+  function findKey(node) {
+    while (node && node !== kb) {
+      if (node.classList && node.classList.contains("key")) return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+
+  var pressedEl = null, repeatEl = null, repeatTo = null, repeatIv = null;
+  function stopRepeat() {
+    if (repeatTo) { clearTimeout(repeatTo); repeatTo = null; }
+    if (repeatIv) { clearInterval(repeatIv); repeatIv = null; }
+    repeatEl = null;
+    if (pressedEl) { pressedEl.classList.remove("pressed"); pressedEl = null; }
+  }
+  function onKbdDown(e) {
+    var el = findKey(e.target);
+    if (!el) return;
+    e.preventDefault();
+    stopRepeat();
+    pressedEl = el;
+    el.classList.add("pressed");
+    pressEl(el);
+    if (el.getAttribute("data-repeat") === "1") {
+      repeatEl = el;
+      repeatTo = setTimeout(function () {
+        repeatIv = setInterval(function () {
+          if (repeatEl) pressEl(repeatEl, true);
+        }, 70);
+      }, 380);
+    }
+  }
+  function onKbdUp(e) {
+    var el = e && e.target ? findKey(e.target) : null;
+    if (el && e.cancelable) e.preventDefault();
+    stopRepeat();
+  }
+
+  kb.addEventListener("touchstart", onKbdDown, { passive: false });
+  kb.addEventListener("mousedown", onKbdDown);
+  kb.addEventListener("touchend", onKbdUp, { passive: false });
+  kb.addEventListener("touchcancel", onKbdUp, { passive: false });
+  kb.addEventListener("mouseup", onKbdUp);
+  kb.addEventListener("mouseleave", onKbdUp);
+
+  function closeKbd() {
+    stopRepeat();
+    resetMods(true);
+    releaseAccent();
+    if (kb) kb.classList.add("hidden");
+    $("btnKeys").classList.remove("on");
+    document.body.classList.remove("kbopen");
+  }
+
+  $("btnKeys").addEventListener("click", function () {
+    var open = kb.classList.contains("hidden");
+    if (open) {
+      kb.classList.remove("hidden");
+      $("btnKeys").classList.add("on");
+      document.body.classList.add("kbopen");
+      renderKbd();
+    } else {
+      closeKbd();
+    }
+  });
+  $("kbClose").addEventListener("click", closeKbd);
+  $("kbClose").addEventListener("touchstart", function (e) {
+    e.preventDefault();
+    closeKbd();
+  }, { passive: false });
+
+  /* release modifiers if app goes to background */
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) {
+      flushText();
+      resetMods(true);
+      if (kb && !kb.classList.contains("hidden")) renderKbd();
+      if (digitalOpen) digReleaseAll();
+      digPause();
+    } else if (digitalOpen) {
+      digResume();
+    }
+  });
+
+  /* ---------------- modo digital (tela cheia) ---------------- */
+  var digArea = $("digArea");
+  var matrixEl = $("matrix");
+  var maskEl = $("digMask");
+  var retEl = $("ret");
+  var retV = retEl.querySelector(".v");
+  var retH = retEl.querySelector(".h");
+  var retRing = retEl.querySelector(".ring");
+  var retDot = retEl.querySelector(".dot");
+  var digCoordEl = $("digCoord");
+  var digHintEl = $("digHint");
+  var digitalOpen = false;
+  var digTouch = null;
+  var digScroll = null;
+  var digRainTimer = 0;
+  var digRainCtx = null;
+  var digRainW = 0, digRainH = 0, digRainFont = 14;
+  var digRainCols = [];
+  var digResizeTo = 0;
+  var digHeld = {};
+  var digArrows = {};
+
+  var DIG_CHARS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz<>[]{}/\\|=+*#$%@&_;:!?()";
+
+  function digSize() {
+    if (!digitalOpen) return;
+    var r = digArea.getBoundingClientRect();
+    var w = Math.max(1, Math.round(r.width));
+    var h = Math.max(1, Math.round(r.height));
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    digRainW = w; digRainH = h;
+    digRainFont = w < 380 ? 12 : (w < 620 ? 13 : 15);
+
+    if (matrixEl) {
+      matrixEl.width = Math.round(w * dpr);
+      matrixEl.height = Math.round(h * dpr);
+      digRainCtx = matrixEl.getContext ? matrixEl.getContext("2d") : null;
+      if (digRainCtx && digRainCtx.setTransform) {
+        digRainCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        digRainCtx.fillStyle = "#010604";
+        digRainCtx.fillRect(0, 0, w, h);
+      }
+    }
+
+    var cols = Math.ceil(w / digRainFont);
+    digRainCols = [];
+    for (var i = 0; i < cols; i++) digRainCols.push(Math.random() * h);
+    digMaskDraw(w, h, dpr);
+  }
+
+  // Máscara Anonymous desenhada com letras (marca d'água atrás do matrix).
+  function digMaskDraw(w, h, dpr) {
+    if (!maskEl) return;
+    maskEl.width = Math.round(w * dpr);
+    maskEl.height = Math.round(h * dpr);
+    var c = maskEl.getContext ? maskEl.getContext("2d") : null;
+    if (!c || typeof Path2D === "undefined" || !c.clip) return;
+    if (c.setTransform) c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.clearRect(0, 0, w, h);
+
+    var size = Math.min(w * 0.56, h * 0.86);
+    if (size < 80) return;
+    c.save();
+    c.translate(w / 2 - size * 0.5, h / 2 - size * 0.60);
+    c.scale(size / 200, size / 260);
+
+    var p = new Path2D();
+    // contorno do rosto
+    p.moveTo(100, 8);
+    p.bezierCurveTo(140, 8, 168, 30, 172, 70);
+    p.bezierCurveTo(178, 108, 168, 140, 158, 168);
+    p.bezierCurveTo(150, 190, 132, 210, 100, 252);
+    p.bezierCurveTo(68, 210, 50, 190, 42, 168);
+    p.bezierCurveTo(32, 140, 22, 108, 28, 70);
+    p.bezierCurveTo(32, 30, 60, 8, 100, 8);
+    p.closePath();
+    // olho esquerdo (furo)
+    p.moveTo(62, 92);
+    p.bezierCurveTo(72, 82, 92, 82, 96, 94);
+    p.bezierCurveTo(98, 104, 88, 112, 76, 112);
+    p.bezierCurveTo(66, 112, 58, 102, 62, 92);
+    p.closePath();
+    // olho direito (furo)
+    p.moveTo(138, 92);
+    p.bezierCurveTo(128, 82, 108, 82, 104, 94);
+    p.bezierCurveTo(102, 104, 112, 112, 124, 112);
+    p.bezierCurveTo(134, 112, 142, 102, 138, 92);
+    p.closePath();
+
+    c.clip(p, "evenodd");
+    c.font = '600 8px ui-monospace, "SFMono-Regular", Menlo, monospace';
+    c.textAlign = "center";
+    c.textBaseline = "middle";
+    c.fillStyle = "#39ff8b";
+    var step = 8.5;
+    for (var y = 4; y < 262; y += step) {
+      for (var x = 4; x < 200; x += step) {
+        if (Math.random() < 0.42) continue;
+        c.globalAlpha = 0.25 + Math.random() * 0.75;
+        c.fillText(DIG_CHARS.charAt((Math.random() * DIG_CHARS.length) | 0), x, y);
+      }
+    }
+    c.restore();
+  }
+
+  function digRainTick() {
+    if (!digitalOpen) { digRainTimer = 0; return; }
+    var c = digRainCtx;
+    if (!c) { digRainTimer = 0; return; }
+    c.fillStyle = "rgba(1, 6, 4, .16)";
+    c.fillRect(0, 0, digRainW, digRainH);
+    c.font = "600 " + digRainFont + "px ui-monospace, monospace";
+    c.textAlign = "center";
+    c.textBaseline = "top";
+    for (var i = 0; i < digRainCols.length; i++) {
+      var x = i * digRainFont + digRainFont * 0.5;
+      var y = digRainCols[i];
+      var ch = DIG_CHARS.charAt((Math.random() * DIG_CHARS.length) | 0);
+      c.fillStyle = "rgba(57,255,139,.9)";
+      c.fillText(ch, x, y);
+      c.fillStyle = "rgba(140,255,190,.20)";
+      c.fillText(ch, x, y - digRainFont - 2);
+      if (Math.random() < 0.05) {
+        c.fillStyle = "rgba(210,255,225,.92)";
+        c.fillText(ch, x, y);
+      }
+      digRainCols[i] = y + digRainFont * (0.55 + Math.random() * 0.7);
+      if (digRainCols[i] > digRainH + digRainFont * 2) {
+        digRainCols[i] = Math.random() < 0.5 ? -Math.random() * digRainH * 0.8 : -digRainFont;
+      }
+    }
+    digRainTimer = setTimeout(digRainTick, 60);
+  }
+
+  function digPause() {
+    if (digRainTimer) { clearTimeout(digRainTimer); digRainTimer = 0; }
+  }
+  function digResume() {
+    if (digitalOpen && !digRainTimer) digRainTick();
+  }
+
+  function digPad3(n) {
+    n = Math.max(0, Math.round(n));
+    return (n < 10 ? "00" : (n < 100 ? "0" : "")) + n;
+  }
+  function digRetShow(x, y) {
+    if (!retEl) return;
+    retV.style.left = x + "px";
+    retH.style.top = y + "px";
+    retRing.style.left = x + "px";
+    retRing.style.top = y + "px";
+    retDot.style.left = x + "px";
+    retDot.style.top = y + "px";
+    digCoordEl.textContent = "X " + digPad3(x) + " · Y " + digPad3(y);
+    retEl.classList.add("show");
+    digCoordEl.style.opacity = "1";
+  }
+  function digRetHide() {
+    retEl.classList.remove("show");
+    digCoordEl.style.opacity = "0";
+  }
+
+  function digPoint(t) {
+    var r = digArea.getBoundingClientRect();
+    return { x: t.clientX - r.left, y: t.clientY - r.top };
+  }
+
+  function digReleaseAll() {
+    for (var b in digHeld) {
+      if (digHeld[b]) {
+        digHeld[b] = false;
+        send({ t: "up", b: parseInt(b, 10) });
+      }
+    }
+    for (var k in digArrows) {
+      var a = digArrows[k];
+      if (a) { clearTimeout(a.to); if (a.iv) clearInterval(a.iv); }
+      delete digArrows[k];
+    }
+    var bs = document.querySelectorAll("#remote .dbtn.press");
+    for (var i = 0; i < bs.length; i++) bs[i].classList.remove("press");
+    digTouch = null;
+    digScroll = null;
+  }
+
+  // Ativado quando o app conecta: vira paisagem, entra em tela cheia e
+  // começa a chuva Matrix no painel central.
+  function enterDigitalMode() {
+    if (!connected) return;
+    if (digitalOpen) return;
+    digitalOpen = true;
+    closeKbd();
+    digHintEl.classList.remove("fade");
+    setTimeout(function () { if (digitalOpen) digHintEl.classList.add("fade"); }, 5200);
+    try { if (bridge && bridge.setDigitalMode) bridge.setDigitalMode(true); } catch (e) {}
+    digSize();
+    setTimeout(digSize, 80);
+    setTimeout(digSize, 420);
+    setTimeout(digSize, 900);
+    digRetHide();
+    digRainTick();
+  }
+
+  function exitDigitalMode() {
+    if (!digitalOpen) return;
+    digitalOpen = false;
+    digPause();
+    digReleaseAll();
+    digRetHide();
+    try { if (bridge && bridge.setDigitalMode) bridge.setDigitalMode(false); } catch (e) {}
+  }
+  window.exitDigitalMode = exitDigitalMode;
+  window.androidBackPressed = function () {
+    if (kb && !kb.classList.contains("hidden")) { closeKbd(); return true; }
+    if (!digitalOpen) return false;
+    var b = $("btnDisc");
+    if (b) b.click();
+    return true;
+  };
+
+  /* área de mouse do modo digital */
+  digArea.addEventListener("touchstart", function (e) {
+    e.preventDefault();
+    if (e.touches.length >= 2) {
+      digTouch = null;
+      digScroll = {
+        lastY: avgY(e.touches), acc: 0,
+        t0: Date.now(), moved: 0
+      };
+      digRetHide();
+      return;
+    }
+    var t = e.touches[0];
+    if (!t) return;
+    var p = digPoint(t);
+    digTouch = {
+      sx: t.clientX, sy: t.clientY,
+      lx: t.clientX, ly: t.clientY,
+      t0: Date.now(), moved: false
+    };
+    digRetShow(p.x, p.y);
+  }, { passive: false });
+
+  digArea.addEventListener("touchmove", function (e) {
+    e.preventDefault();
+    if (e.touches.length >= 2) {
+      if (!digScroll) return;
+      var y = avgY(e.touches);
+      var d = y - digScroll.lastY;
+      digScroll.lastY = y;
+      digScroll.moved += Math.abs(d);
+      digScroll.acc += d;
+      while (digScroll.acc > 9) { send({ t: "scroll", d: 1 }); digScroll.acc -= 9; }
+      while (digScroll.acc < -9) { send({ t: "scroll", d: -1 }); digScroll.acc += 9; }
+      return;
+    }
+    if (!digTouch) return;
+    var t = e.touches[0];
+    if (!t) return;
+    var dx = t.clientX - digTouch.lx;
+    var dy = t.clientY - digTouch.ly;
+    digTouch.lx = t.clientX;
+    digTouch.ly = t.clientY;
+    if (Math.abs(t.clientX - digTouch.sx) + Math.abs(t.clientY - digTouch.sy) > 8) {
+      digTouch.moved = true;
+    }
+    var p = digPoint(t);
+    digRetShow(p.x, p.y);
+    if (digTouch.moved) sendMove(dx, dy);
+  }, { passive: false });
+
+  digArea.addEventListener("touchend", function (e) {
+    e.preventDefault();
+    if (e.touches && e.touches.length > 0) {
+      if (e.touches.length >= 2) return;
+      var t = e.touches[0];
+      digTouch = {
+        sx: t.clientX, sy: t.clientY,
+        lx: t.clientX, ly: t.clientY,
+        t0: Date.now(), moved: true
+      };
+      return;
+    }
+    if (digTouch) {
+      var tap = !digTouch.moved && (Date.now() - digTouch.t0) < 550;
+      digTouch = null;
+      if (tap) {
+        send({ t: "click", b: 1 });
+        vib(8);
+        playClick(false);
+      }
+    }
+    if (digScroll) {
+      if (Date.now() - digScroll.t0 < 320 && digScroll.moved < 12) {
+        send({ t: "click", b: 3 });
+        vib(12);
+        playClick(true);
+      }
+      digScroll = null;
+    }
+    digRetHide();
+  }, { passive: false });
+
+  digArea.addEventListener("touchcancel", function (e) {
+    e.preventDefault();
+    digTouch = null;
+    digScroll = null;
+    digRetHide();
+  }, { passive: false });
+
+  /* botões de mouse: segurar = manter pressionado (arrastar) */
+  var digMouseBtns = document.querySelectorAll("#remote [data-mb]");
+  for (var dm = 0; dm < digMouseBtns.length; dm++) {
+    (function (btn) {
+      var b = parseInt(btn.getAttribute("data-mb"), 10);
+      function down(e) {
+        if (e && e.cancelable) e.preventDefault();
+        if (digHeld[b]) return;
+        digHeld[b] = true;
+        btn.classList.add("press");
+        playClick(false);
+        vib(8);
+        send({ t: "down", b: b });
+      }
+      function up(e) {
+        if (e && e.cancelable) e.preventDefault();
+        if (!digHeld[b]) return;
+        digHeld[b] = false;
+        btn.classList.remove("press");
+        send({ t: "up", b: b });
+      }
+      btn.addEventListener("touchstart", down, { passive: false });
+      btn.addEventListener("touchend", up, { passive: false });
+      btn.addEventListener("touchcancel", up, { passive: false });
+      btn.addEventListener("mousedown", down);
+      btn.addEventListener("mouseup", up);
+      btn.addEventListener("mouseleave", up);
+    })(digMouseBtns[dm]);
+  }
+
+  /* setas: segurar repete */
+  function digKey(key) { send({ t: "key", k: key }); }
+
+  var digArrowBtns = document.querySelectorAll("#remote [data-dir]");
+  for (var da = 0; da < digArrowBtns.length; da++) {
+    (function (btn) {
+      var key = btn.getAttribute("data-dir");
+      function start(e) {
+        if (e && e.cancelable) e.preventDefault();
+        if (digArrows[key]) return;
+        btn.classList.add("press");
+        playClick(false);
+        vib(6);
+        digKey(key);
+        var o = { to: 0, iv: 0 };
+        o.to = setTimeout(function () {
+          o.iv = setInterval(function () { digKey(key); }, 85);
+        }, 360);
+        digArrows[key] = o;
+      }
+      function stop(e) {
+        if (e && e.cancelable) e.preventDefault();
+        var o = digArrows[key];
+        if (o) { clearTimeout(o.to); if (o.iv) clearInterval(o.iv); delete digArrows[key]; }
+        btn.classList.remove("press");
+      }
+      btn.addEventListener("touchstart", start, { passive: false });
+      btn.addEventListener("touchend", stop, { passive: false });
+      btn.addEventListener("touchcancel", stop, { passive: false });
+      btn.addEventListener("mousedown", start);
+      btn.addEventListener("mouseup", stop);
+      btn.addEventListener("mouseleave", stop);
+    })(digArrowBtns[da]);
+  }
+
+  /* Enter central */
+  var digEnterBtn = document.querySelector("#remote [data-enter]");
+  if (digEnterBtn) {
+    var digEnterTimer = 0;
+    function digEnterTap(e) {
+      if (e && e.cancelable) e.preventDefault();
+      digEnterBtn.classList.add("press");
+      playClick(false);
+      vib(6);
+      digKey("Return");
+      clearTimeout(digEnterTimer);
+      digEnterTimer = setTimeout(function () {
+        digEnterBtn.classList.remove("press");
+      }, 110);
+    }
+    digEnterBtn.addEventListener("touchstart", digEnterTap, { passive: false });
+    digEnterBtn.addEventListener("mousedown", digEnterTap);
+  }
+
+  window.addEventListener("resize", function () {
+    if (!digitalOpen) return;
+    clearTimeout(digResizeTo);
+    digResizeTo = setTimeout(digSize, 120);
+  });
+  window.addEventListener("orientationchange", function () {
+    if (digitalOpen) setTimeout(digSize, 350);
+  });
+
+  /* ---------------- sensitivity ---------------- */
+  var sensEl = $("sens");
+  sensEl.addEventListener("input", function () {
+    sens = parseFloat(sensEl.value) || 3.0;
+    $("sensVal").textContent = sens.toFixed(1);
+    savePrefs();
+  });
+
+  /* ---------------- boot ---------------- */
+  loadPrefs();
+  try {
+    if (bridge) $("ver").textContent = "Versão " + bridge.version() + " • injeção rápida (XTEST) requer receptor atualizado";
+  } catch (e) {}
+  if (!bridge) {
+    setStatus("Modo navegador: abra o APK KGF Remote.", "warn");
+  }
+})();
+</script>
+</body>
+</html>
