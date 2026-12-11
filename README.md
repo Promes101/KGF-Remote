@@ -149,23 +149,31 @@ A tela gira para paisagem, entra em tela cheia e abre o painel Matrix.
 | **3 MEIO** | botão do meio |
 
 **Segure o dedo no botão** para mantê-lo pressionado — é assim que se arrasta
-uma janela, se seleciona texto ou se redimensiona.
+uma janela, se seleciona texto ou se redimensiona. Dá para **segurar mais de um
+botão ao mesmo tempo** (por exemplo, ESQ + DIR) para combinações e cliques
+simultâneos.
 
 #### Botões da direita (teclado)
 
 - **▲ ▼ ◀ ▶** = setas (segurar repete)
 - **⏎ ENTER** no meio
 
+As setas também aceitam **vários dedos ao mesmo tempo** (por exemplo, ▲ + ▶
+para andar na diagonal).
+
 #### Teclado
 
-Toque em **Teclado** no topo. O teclado ocupa a tela toda e mostra apenas o
-botão **✕ SAIR DO TECLADO**.
+Toque em **Teclado** no topo. O teclado ocupa a tela toda e mostra apenas os
+botões **✕ SAIR DO TECLADO** e **LED**.
 
 - **ABC / 123 / Fn** trocam de camada (símbolos, F1–F12, setas, Esc, Tab…)
 - **⇧ Shift** uma vez = maiúscula; toque duplo = **Caps Lock**
 - **Ctrl / Alt / ⊞ Win** ficam travados até tocar de novo (atalhos)
 - **Backspace** segura e repete
 - **Acentos**: toque em `´` `` ` `` `^` `~` `¨` e depois na vogal
+- **Vários dedos** podem segurar teclas diferentes ao mesmo tempo
+- **LED** alterna a iluminação RGB: **TOQUE** (acende só a tecla pressionada),
+  **SEMPRE** (todas as teclas brilham em cores diferentes) e **OFF**
 - **🔊 / 🔇** no topo liga/desliga o som das teclas
 - O botão **Voltar** do Android fecha o teclado; apertando de novo, desconecta
 
@@ -208,6 +216,15 @@ bloqueiam a comunicação. Se não conectar, use A ou B.
 > novo para ele mostrar o IP atualizado.
 
 ---
+
+## ✨ Novidades da versão 1.6
+
+- **Vários botões ao mesmo tempo**: dá para segurar dois ou mais botões do
+  mouse e várias setas com dedos diferentes, sem soltar os outros.
+- **Teclado com iluminação RGB**: o botão **LED** alterna entre **TOQUE**
+  (acende apenas a tecla pressionada), **SEMPRE** (todas as teclas brilham em
+  cores diferentes) e **OFF**. A escolha fica salva no aparelho.
+- **Teclado multitoque**: é possível segurar teclas diferentes ao mesmo tempo.
 
 ## ✨ Novidades da versão 1.5
 
