@@ -197,7 +197,7 @@
       inset 0 0 12px hsla(var(--h), 100%, 56%, .35),
       0 0 10px hsla(var(--h), 100%, 56%, .45);
     animation: ledBreath 3.4s ease-in-out infinite;
-    animation-delay: calc(var(--h) * -9ms);
+    animation-delay: var(--d, 0ms);
   }
   #kb.led-always .key.on {
     background: linear-gradient(180deg, hsl(var(--h), 90%, 62%), hsl(var(--h), 90%, 42%));
@@ -771,6 +771,7 @@
     if (k.w) el.style.flexGrow = String(k.w);
     var hue = ((row || 0) * 58 + (col || 0) * 25) % 360;
     el.style.setProperty("--h", String(hue));
+    el.style.setProperty("--d", (hue * -9) + "ms");
     el.setAttribute("data-h", String(hue));
     if (k.a) el.setAttribute("data-a", k.a);
     if (k.to) el.setAttribute("data-to", k.to);
