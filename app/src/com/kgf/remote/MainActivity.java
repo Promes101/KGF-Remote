@@ -1,10 +1,17 @@
 package com.kgf.remote;
 
 import android.app.Activity;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.content.SharedPreferences;
 import android.content.pm.ActivityInfo;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Vibrator;
+import android.provider.Settings;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
@@ -36,6 +43,22 @@ public class MainActivity extends Activity {
     private volatile boolean authed = false;
     private volatile boolean digitalMode = false;
 
+    private static final String MOUSE_PREFS = "kgf_mouse";
+
+    private String pendingMouseHost;
+    private int pendingMousePort = 8765;
+    private String pendingMouseToken = "";
+    private float pendingMouseSens = 3f;
+    private boolean mouseReceiverOn;
+
+    private final BroadcastReceiver mouseStateReceiver = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            if (intent == null) return;
+            forwardMouseState(intent.getStringExtra("state"), intent.getStringExtra("msg"));
+        }
+    };
+
     public class Bridge {
 
         @JavascriptInterface
@@ -64,7 +87,51 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public String version() {
-            return "1.5";
+            return "1.7";
+        }
+
+        @JavascriptInterface
+        public boolean isFloatingMouseOn() {
+            return getSharedPreferences(MOUSE_PREFS, MODE_PRIVATE)
+                    .getBoolean("on", false);
+        }
+
+        @JavascriptInterface
+        public void startFloatingMouse(final String host, final int port,
+                                       final String token, final double sens) {
+            final String trimmed = host == null ? "" : host.trim();
+            if (trimmed.isEmpty()) {
+                forwardMouseState("error", "Informe o IP do outro celular");
+                return;
+            }
+            final float sensitivity = (float) Math.max(0.4, Math.min(12.0, sens));
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    if (!canDrawOverlays()) {
+                        pendingMouseHost = trimmed;
+                        pendingMousePort = port;
+                        pendingMouseToken = token == null ? "" : token;
+                        pendingMouseSens = sensitivity;
+                        openOverlaySettings();
+                        forwardMouseState("permission",
+                                "Permita exibir sobre outros apps para usar o mouse flutuante");
+                        return;
+                    }
+                    startMouseService(trimmed, port,
+                            token == null ? "" : token, sensitivity);
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void stopFloatingMouse() {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    stopService(new Intent(MainActivity.this, FloatingMouseService.class));
+                }
+            });
         }
 
         @JavascriptInterface
@@ -83,6 +150,91 @@ public class MainActivity extends Activity {
                 }
             });
         }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (!mouseReceiverOn) {
+            try {
+                registerReceiver(mouseStateReceiver,
+                        new IntentFilter(FloatingMouseService.ACTION_STATE));
+                mouseReceiverOn = true;
+            } catch (Exception ignored) {
+            }
+        }
+        if (pendingMouseHost != null && canDrawOverlays()) {
+            startMouseService(pendingMouseHost, pendingMousePort,
+                    pendingMouseToken, pendingMouseSens);
+            pendingMouseHost = null;
+        } else {
+            SharedPreferences sp = getSharedPreferences(MOUSE_PREFS, MODE_PRIVATE);
+            if (sp.getBoolean("on", false)) {
+                forwardMouseState(sp.getString("state", "on"), sp.getString("msg", ""));
+            }
+        }
+    }
+
+    @Override
+    protected void onPause() {
+        if (mouseReceiverOn) {
+            try {
+                unregisterReceiver(mouseStateReceiver);
+            } catch (Exception ignored) {
+            }
+            mouseReceiverOn = false;
+        }
+        super.onPause();
+    }
+
+    private boolean canDrawOverlays() {
+        return Build.VERSION.SDK_INT < 23 || Settings.canDrawOverlays(this);
+    }
+
+    private void openOverlaySettings() {
+        try {
+            Intent i = new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                    Uri.parse("package:" + getPackageName()));
+            startActivity(i);
+        } catch (Exception ignored) {
+            try {
+                startActivity(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION));
+            } catch (Exception ignored2) {
+            }
+        }
+    }
+
+    private void startMouseService(String host, int port, String token, float sens) {
+        Intent i = new Intent(this, FloatingMouseService.class)
+                .setAction(FloatingMouseService.ACTION_START)
+                .putExtra(FloatingMouseService.EXTRA_HOST, host)
+                .putExtra(FloatingMouseService.EXTRA_PORT, port)
+                .putExtra(FloatingMouseService.EXTRA_TOKEN, token)
+                .putExtra(FloatingMouseService.EXTRA_SENS, sens);
+        try {
+            if (Build.VERSION.SDK_INT >= 26) {
+                startForegroundService(i);
+            } else {
+                startService(i);
+            }
+            forwardMouseState("on", "Mouse flutuante ativado");
+        } catch (Exception e) {
+            forwardMouseState("error", "Não foi possível iniciar o mouse flutuante");
+        }
+    }
+
+    private void forwardMouseState(final String state, final String msg) {
+        final String safeState = state == null ? "" : state;
+        final String safeMsg = msg == null ? "" : msg;
+        runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                if (web == null) return;
+                String js = "window.onFloatingMouse(" + JSONObject.quote(safeState)
+                        + "," + JSONObject.quote(safeMsg) + ");";
+                web.evaluateJavascript(js, null);
+            }
+        });
     }
 
     private void hideSystemUi() {
@@ -355,6 +507,13 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        if (mouseReceiverOn) {
+            try {
+                unregisterReceiver(mouseStateReceiver);
+            } catch (Exception ignored) {
+            }
+            mouseReceiverOn = false;
+        }
         closeSocket(null, null);
         if (web != null) {
             try {

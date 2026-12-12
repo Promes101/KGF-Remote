@@ -177,10 +177,31 @@ botões **✕ SAIR DO TECLADO** e **LED**.
 - **🔊 / 🔇** no topo liga/desliga o som das teclas
 - O botão **Voltar** do Android fecha o teclado; apertando de novo, desconecta
 
+#### Mouse flutuante (sobre outros apps)
+
+Depois de conectar, toque em **🖱 Flut.** no topo. O app pede a permissão
+**Exibir sobre outros apps**; aceite e volte ao KGF Remote. Um trackpad pequeno
+aparece por cima de qualquer aplicativo e **continua controlando o desktop
+mesmo quando você sai do KGF Remote** (Home, outro app, recentes…).
+
+- **Arraste** no trackpad = mover o ponteiro
+- **Toque** = clique esquerdo
+- **Toque longo** = clique direito
+- **2 dedos arrastando** = rolagem
+- **L / R** = segurar o botão esquerdo/direito (arrastar, selecionar)
+- **▲ / ▼** = rolagem contínua
+- Arraste o topo **⣿ MOUSE** para mudar o painel de lugar; **✕** desliga
+- A notificação **Mouse flutuante KGF** também tem **Desligar**
+- Ele usa a **mesma senha** e abre uma **conexão própria** com o receptor, então
+  pode ficar ligado junto com a tela normal do controle
+
+> O receptor aceita vários clientes ao mesmo tempo; a conexão do mouse
+> flutuante não derruba a do app.
+
 #### Sair
 
 Toque em **Sair** no topo (ou use o Voltar do Android) para desconectar e
-voltar à tela de conexão.
+voltar à tela de conexão. O **Sair** também desliga o mouse flutuante.
 
 ---
 
@@ -216,6 +237,16 @@ bloqueiam a comunicação. Se não conectar, use A ou B.
 > novo para ele mostrar o IP atualizado.
 
 ---
+
+## ✨ Novidades da versão 1.7
+
+- **Mouse flutuante**: trackpad sobreposto aos outros apps (`🖱 Flut.` no
+  topo). Continua controlando o desktop depois de sair do KGF Remote, com
+  clique esquerdo/direito, rolagem e botões de manter pressionado.
+- **Conexão própria do mouse flutuante**: ele abre o seu próprio cliente no
+  receptor e reconecta sozinho se a rede cair.
+- **Painel arrastável** com posição e sensibilidade salvas, notificação com
+  ação **Desligar** e reposicionamento automático ao girar a tela.
 
 ## ✨ Novidades da versão 1.6
 

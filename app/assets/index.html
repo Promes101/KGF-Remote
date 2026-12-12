@@ -236,6 +236,8 @@
   }
 
   header #btnSound { padding: 8px 10px; font-size: 15px; }
+  header #btnFloat { padding: 8px 9px; font-size: 11px; }
+  header #btnFloat.on { color: #04121f; background: linear-gradient(180deg, #6dffab, #22c55e); border-color: #6dffab; }
 
   /* ---------- teclado tela cheia ---------- */
   #kb .kb-top { display: none; }
@@ -435,6 +437,7 @@
       <p><code>bash start-receiver.sh</code></p>
       <p>Ele mostra o <b>IP</b> e a <b>senha</b>. Digite os dois aqui e toque em Conectar. A senha é obrigatória, a menos que o receptor seja iniciado com <code>--no-token</code>.</p>
       <p>Os dois celulares precisam estar na mesma rede: um pode ligar o <b>roteador Wi-Fi (hotspot)</b> e o outro conectar nele.</p>
+      <p><b>Mouse flutuante:</b> depois de conectar, toque em <b>🖱 Flut.</b> no topo. Ele pede a permissão <b>Exibir sobre outros apps</b> e mostra um trackpad que continua controlando o desktop mesmo quando você sai do KGF Remote. Arraste o topo do painel para reposicionar; <b>✕</b> desliga.</p>
     </details>
   </div>
 </div>
@@ -444,6 +447,7 @@
   <header>
     <span id="dot" class="dot"></span>
     <span id="connLabel">—</span>
+    <button id="btnFloat" class="btn">🖱 Flut.</button>
     <button id="btnSound" class="btn">🔊</button>
     <button id="btnKeys" class="btn">Teclado</button>
     <button id="btnDisc" class="btn">Sair</button>
@@ -492,6 +496,7 @@
   var bridge = window.AndroidRemote;
 
   var connected = false;
+  var floatingOn = false;
   var sens = 3.0;
   var addr = "";
 
@@ -601,8 +606,69 @@
     }
   };
 
+  function setFloatButton(on, label) {
+    floatingOn = !!on;
+    var b = $("btnFloat");
+    if (!b) return;
+    b.classList.toggle("on", floatingOn);
+    b.textContent = label || (floatingOn ? "🖱 ON" : "🖱 Flut.");
+  }
+
+  window.onFloatingMouse = function (state, msg) {
+    if (state === "off") {
+      setFloatButton(false, "🖱 Flut.");
+      if (msg) toast(msg);
+      return;
+    }
+    if (state === "permission") {
+      setFloatButton(false, "🖱 Flut.");
+      toast(msg || "Permita exibir sobre outros apps para usar o mouse flutuante", true);
+      return;
+    }
+    if (state === "connected") {
+      setFloatButton(true, "🖱 ON");
+      return;
+    }
+    if (state === "error") {
+      setFloatButton(true, "🖱 !");
+      if (msg) toast(msg, true);
+      return;
+    }
+    setFloatButton(true, "🖱 …");
+  };
+
+  $("btnFloat").addEventListener("click", function () {
+    if (!bridge) {
+      toast("Abra dentro do app KGF Remote para usar o mouse flutuante.", true);
+      return;
+    }
+    if (floatingOn) {
+      try { bridge.stopFloatingMouse(); } catch (e) {}
+      setFloatButton(false, "🖱 Flut.");
+      return;
+    }
+    var host = $("host").value.trim();
+    var port = parseInt($("port").value, 10) || 8765;
+    if (!host) {
+      toast("Digite o IP antes de ativar o mouse flutuante", true);
+      return;
+    }
+    savePrefs();
+    setFloatButton(true, "🖱 …");
+    try {
+      bridge.startFloatingMouse(host, port, $("token").value, sens);
+    } catch (e) {
+      setFloatButton(false);
+      toast("Não foi possível ativar o mouse flutuante", true);
+    }
+  });
+
   $("btnDisc").addEventListener("click", function () {
     flushText();
+    if (floatingOn) {
+      try { bridge.stopFloatingMouse(); } catch (e) {}
+      setFloatButton(false, "🖱 Flut.");
+    }
     exitDigitalMode();
     resetMods(true);
     closeKbd();
@@ -1668,6 +1734,9 @@
   loadPrefs();
   try {
     if (bridge) $("ver").textContent = "Versão " + bridge.version() + " • injeção rápida (XTEST) requer receptor atualizado";
+  } catch (e) {}
+  try {
+    if (bridge && bridge.isFloatingMouseOn()) setFloatButton(true, "🖱 ON");
   } catch (e) {}
   if (!bridge) {
     setStatus("Modo navegador: abra o APK KGF Remote.", "warn");
