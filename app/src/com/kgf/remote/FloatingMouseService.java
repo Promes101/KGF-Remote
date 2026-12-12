@@ -24,6 +24,10 @@ import android.widget.Toast;
  *
  * Mantém uma conexão própria com o receptor. Como roda em primeiro plano,
  * continua funcionando quando o usuário sai do app (Home, outro app…).
+ *
+ * IMPORTANTE: este serviço roda no processo ":floating" (veja o manifesto).
+ * Assim, se algo der errado aqui, a interface principal do KGF Remote nunca
+ * congela: o app continua respondendo e pode desligar/religar o rato.
  */
 public class FloatingMouseService extends Service {
 
@@ -41,12 +45,6 @@ public class FloatingMouseService extends Service {
     private static final int NOTIF_ID = 431;
     private static final int SIZE_DP = 112;
 
-    private static volatile boolean running;
-
-    static boolean isRunning() {
-        return running;
-    }
-
     private final Handler main = new Handler(Looper.getMainLooper());
 
     private SharedPreferences prefs;
@@ -61,28 +59,44 @@ public class FloatingMouseService extends Service {
     private String token = "";
     private int port = 8765;
     private float sens = 3f;
-    private String lastState = "on";
-    private String lastMsg = "Toque para ver o estado da conexão";
+    private String lastState = "off";
+    private String lastMsg = "Iniciando…";
     private String lastError = "";
     private Runnable retryRunnable;
+    private boolean watchdogStarted;
+    private volatile boolean mainAlive;
 
     @Override
     public void onCreate() {
         super.onCreate();
+        KgfLog.init(this, "mouse");
+        KgfLog.d(this, "svc", "onCreate; pid=" + android.os.Process.myPid());
         prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
-        createChannel();
+        MouseStatus.write(this, true, "starting", "Iniciando…");
+
+        try {
+            createChannel();
+        } catch (Throwable e) {
+            KgfLog.d(this, "svc", "createChannel falhou: " + e);
+        }
         try {
             startForeground(NOTIF_ID, buildNotification("Iniciando…"));
-        } catch (Exception e) {
+            KgfLog.d(this, "svc", "startForeground ok");
+        } catch (Throwable e) {
+            KgfLog.d(this, "svc", "startForeground FALHOU: " + e);
+            MouseStatus.write(this, false, "error", "Notificação bloqueada: " + shortError(e));
+            toast("Não foi possível iniciar a notificação do mouse. Verifique as notificações do KGF Remote.");
             stopSelf();
             return;
         }
-        running = true;
 
         wm = (WindowManager) getSystemService(WINDOW_SERVICE);
         link = new MouseLink(new MouseLink.Listener() {
             @Override
             public void onState(final String state, final String msg) {
+                if (!"connecting".equals(state)) {
+                    KgfLog.d(FloatingMouseService.this, "link", state + " / " + msg);
+                }
                 main.post(new Runnable() {
                     @Override
                     public void run() {
@@ -100,6 +114,7 @@ public class FloatingMouseService extends Service {
                     main.postDelayed(this, 1500L);
                     return;
                 }
+                KgfLog.d(FloatingMouseService.this, "svc", "retry connect");
                 link.connect(host, port, token);
             }
         };
@@ -107,11 +122,35 @@ public class FloatingMouseService extends Service {
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
+        try {
+            return handleStart(intent, startId);
+        } catch (Throwable e) {
+            KgfLog.d(this, "svc", "onStartCommand CRASH: " + e);
+            MouseStatus.write(this, false, "error", "Falha interna do mouse: " + shortError(e));
+            toast("Falha interna do mouse flutuante: " + shortError(e));
+            stopSelf();
+            return START_NOT_STICKY;
+        }
+    }
+
+    private int handleStart(Intent intent, int startId) {
         String action = intent != null ? intent.getAction() : null;
+        KgfLog.d(this, "svc", "onStartCommand action=" + action + " startId=" + startId);
+
         if (ACTION_STOP.equals(action)) {
             stopSelf();
             return START_NOT_STICKY;
         }
+        if (link == null || prefs == null) {
+            // onCreate não conseguiu preparar o serviço (ex.: notificação bloqueada).
+            KgfLog.d(this, "svc", "serviço sem link/prefs; parando");
+            stopSelf();
+            return START_NOT_STICKY;
+        }
+
+        String oldHost = host;
+        int oldPort = port;
+        String oldToken = token;
 
         if (intent != null && intent.hasExtra(EXTRA_HOST)) {
             host = value(intent.getStringExtra(EXTRA_HOST), host);
@@ -129,11 +168,15 @@ public class FloatingMouseService extends Service {
         sens = Math.max(0.4f, Math.min(12f, sens));
 
         if (host.isEmpty()) {
+            KgfLog.d(this, "svc", "host vazio, parando");
             toast("Informe o IP do outro celular para usar o mouse flutuante.");
             stopSelf();
             return START_NOT_STICKY;
         }
-        if (!canOverlay()) {
+        boolean overlayOk = canOverlay();
+        KgfLog.d(this, "svc", "host=" + host + ":" + port
+                + " overlay=" + overlayOk + " token=" + (token.isEmpty() ? "vazio" : "ok"));
+        if (!overlayOk) {
             toast("Permita \"Exibir sobre outros apps\" para usar o mouse flutuante.");
             stopSelf();
             return START_NOT_STICKY;
@@ -147,19 +190,65 @@ public class FloatingMouseService extends Service {
                 .putBoolean("on", true)
                 .apply();
 
+        final boolean paramsChanged = !host.equals(oldHost) || port != oldPort
+                || !token.equals(oldToken);
         active = true;
-        if (!overlayAdded) addOverlay();
-        if (view != null) view.setSensitivity(sens);
 
-        if (link != null) {
-            if (link.isConnected()) {
-                updateState("connected", "Conectado");
-            } else {
-                updateState("connecting", "Conectando a " + host + ":" + port);
-                link.connect(host, port, token);
+        main.post(new Runnable() {
+            @Override
+            public void run() {
+                if (!active) return;
+                if (!overlayAdded) addOverlay();
+                if (view != null) view.setSensitivity(sens);
+                startLink(paramsChanged);
             }
-        }
+        });
+
+        startWatchdog();
         return START_STICKY;
+    }
+
+    private void startLink(boolean paramsChanged) {
+        if (link == null) return;
+        if (paramsChanged && (link.isConnected() || link.isBusy())) {
+            KgfLog.d(this, "svc", "parâmetros mudaram; reconectando");
+            link.disconnect();
+            updateState("connecting", "Conectando a " + host + ":" + port);
+            main.removeCallbacks(retryRunnable);
+            main.postDelayed(retryRunnable, 350L);
+            return;
+        }
+        if (link.isConnected()) {
+            updateState("connected", "Conectado");
+        } else {
+            updateState("connecting", "Conectando a " + host + ":" + port);
+            link.connect(host, port, token);
+        }
+    }
+
+    private void startWatchdog() {
+        if (watchdogStarted) return;
+        watchdogStarted = true;
+        mainAlive = false;
+        main.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                mainAlive = true;
+                KgfLog.d(FloatingMouseService.this, "wd", "main thread viva; state=" + lastState);
+            }
+        }, 900L);
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    Thread.sleep(4500L);
+                } catch (InterruptedException e) {
+                    return;
+                }
+                KgfLog.d(FloatingMouseService.this, "wd", "processo do mouse vivo; mainAlive="
+                        + mainAlive + "; overlay=" + overlayAdded + "; state=" + lastState);
+            }
+        }, "kgf-mouse-wd").start();
     }
 
     private static String value(String next, String fallback) {
@@ -167,7 +256,12 @@ public class FloatingMouseService extends Service {
     }
 
     private boolean canOverlay() {
-        return Build.VERSION.SDK_INT < 23 || Settings.canDrawOverlays(this);
+        try {
+            return Build.VERSION.SDK_INT < 23 || Settings.canDrawOverlays(this);
+        } catch (Throwable e) {
+            KgfLog.d(this, "svc", "canDrawOverlays falhou: " + e);
+            return Build.VERSION.SDK_INT < 23;
+        }
     }
 
     // ------------------------------------------------------------ link
@@ -203,25 +297,38 @@ public class FloatingMouseService extends Service {
     }
 
     private void updateState(String state, String msg) {
-        lastState = state == null ? "on" : state;
-        lastMsg = msg == null ? "" : msg;
-        prefs.edit()
-                .putString("state", lastState)
-                .putString("msg", lastMsg)
-                .apply();
-        if (view != null) view.setState(lastState);
-        NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
-        if (nm != null) {
-            try {
-                nm.notify(NOTIF_ID, buildNotification(notificationText(lastState, lastMsg)));
-            } catch (Exception ignored) {
-            }
+        String nextState = state == null ? "on" : state;
+        String nextMsg = msg == null ? "" : msg;
+        boolean changed = !nextState.equals(lastState) || !nextMsg.equals(lastMsg);
+        lastState = nextState;
+        lastMsg = nextMsg;
+        if (changed) KgfLog.d(this, "state", lastState + " / " + lastMsg);
+        MouseStatus.write(this, true, lastState, lastMsg);
+        try {
+            prefs.edit()
+                    .putString("state", lastState)
+                    .putString("msg", lastMsg)
+                    .apply();
+        } catch (Throwable ignored) {
         }
-        Intent broadcast = new Intent(ACTION_STATE)
-                .setPackage(getPackageName())
-                .putExtra("state", lastState)
-                .putExtra("msg", lastMsg);
-        sendBroadcast(broadcast);
+        if (view != null) view.setState(lastState);
+        try {
+            NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+            if (nm != null) {
+                nm.notify(NOTIF_ID, buildNotification(notificationText(lastState, lastMsg)));
+            }
+        } catch (Throwable e) {
+            KgfLog.d(this, "svc", "notify falhou: " + e);
+        }
+        try {
+            Intent broadcast = new Intent(ACTION_STATE)
+                    .setPackage(getPackageName())
+                    .putExtra("state", lastState)
+                    .putExtra("msg", lastMsg);
+            sendBroadcast(broadcast);
+        } catch (Throwable e) {
+            KgfLog.d(this, "svc", "broadcast falhou: " + e);
+        }
     }
 
     private String notificationText(String state, String msg) {
@@ -236,6 +343,7 @@ public class FloatingMouseService extends Service {
     private void addOverlay() {
         if (overlayAdded || wm == null) return;
 
+        KgfLog.d(this, "svc", "addOverlay: criando rato");
         view = new FloatingMouseView(this);
         view.setSensitivity(sens);
         view.setState(lastState);
@@ -298,7 +406,9 @@ public class FloatingMouseService extends Service {
         try {
             wm.addView(view, lp);
             overlayAdded = true;
-        } catch (Exception e) {
+            KgfLog.d(this, "svc", "rato adicionado em " + lp.x + "," + lp.y);
+        } catch (Throwable e) {
+            KgfLog.d(this, "svc", "addView FALHOU: " + e);
             toast("Não foi possível mostrar o mouse flutuante: " + shortError(e));
             stopSelf();
         }
@@ -393,7 +503,7 @@ public class FloatingMouseService extends Service {
         }
     }
 
-    private static String shortError(Exception e) {
+    private static String shortError(Throwable e) {
         String m = e.getMessage();
         if (m == null) m = e.getClass().getSimpleName();
         if (m.length() > 120) m = m.substring(0, 120);
@@ -425,8 +535,8 @@ public class FloatingMouseService extends Service {
 
     @Override
     public void onDestroy() {
+        KgfLog.d(this, "svc", "onDestroy; pid=" + android.os.Process.myPid());
         active = false;
-        running = false;
         main.removeCallbacksAndMessages(null);
         releaseButtons();
         if (link != null) link.disconnect();
@@ -439,20 +549,25 @@ public class FloatingMouseService extends Service {
         overlayAdded = false;
         view = null;
 
-        if (prefs != null) {
+        try {
             prefs.edit()
                     .putBoolean("on", false)
                     .putString("state", "off")
                     .putString("msg", "Mouse flutuante desligado")
                     .apply();
+        } catch (Throwable ignored) {
         }
+        MouseStatus.write(this, false, "off", "Mouse flutuante desligado");
         lastState = "off";
         lastMsg = "Mouse flutuante desligado";
-        Intent broadcast = new Intent(ACTION_STATE)
-                .setPackage(getPackageName())
-                .putExtra("state", "off")
-                .putExtra("msg", lastMsg);
-        sendBroadcast(broadcast);
+        try {
+            Intent broadcast = new Intent(ACTION_STATE)
+                    .setPackage(getPackageName())
+                    .putExtra("state", "off")
+                    .putExtra("msg", lastMsg);
+            sendBroadcast(broadcast);
+        } catch (Throwable ignored) {
+        }
         stopForeground(true);
         super.onDestroy();
     }

@@ -5,11 +5,12 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
-import android.content.SharedPreferences;
 import android.content.pm.ActivityInfo;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.Vibrator;
 import android.provider.Settings;
 import android.view.View;
@@ -43,7 +44,10 @@ public class MainActivity extends Activity {
     private volatile boolean authed = false;
     private volatile boolean digitalMode = false;
 
-    private static final String MOUSE_PREFS = "kgf_mouse";
+    private final Handler ui = new Handler(Looper.getMainLooper());
+    private volatile String activationStep = "ocioso";
+    private volatile boolean mainAlive = true;
+    private volatile boolean mouseStopRequested;
 
     private String pendingMouseHost;
     private int pendingMousePort = 8765;
@@ -87,18 +91,28 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public String version() {
-            return "1.8";
+            return "1.9";
         }
 
         @JavascriptInterface
         public boolean isFloatingMouseOn() {
-            return FloatingMouseService.isRunning();
+            return MouseStatus.isOn(MainActivity.this);
+        }
+
+        /** Texto do último estado do rato, para diagnóstico rápido dentro do app. */
+        @JavascriptInterface
+        public String floatingMouseStatus() {
+            MouseStatus.Info info = MouseStatus.read(MainActivity.this);
+            return (info.on ? "ligado" : "desligado")
+                    + " — " + info.state + ": " + info.msg;
         }
 
         @JavascriptInterface
         public void startFloatingMouse(final String host, final int port,
                                        final String token, final double sens) {
             final String trimmed = host == null ? "" : host.trim();
+            KgfLog.d(MainActivity.this, "act", "startFloatingMouse host=" + trimmed + " port=" + port);
+            activationStep = "bridge";
             if (trimmed.isEmpty()) {
                 forwardMouseState("error", "Informe o IP do outro celular");
                 return;
@@ -107,16 +121,21 @@ public class MainActivity extends Activity {
             runOnUiThread(new Runnable() {
                 @Override
                 public void run() {
-                    if (!canDrawOverlays()) {
+                    activationStep = "ui";
+                    boolean overlay = canDrawOverlays();
+                    KgfLog.d(MainActivity.this, "act", "ui: overlay=" + overlay);
+                    if (!overlay) {
                         pendingMouseHost = trimmed;
                         pendingMousePort = port;
                         pendingMouseToken = token == null ? "" : token;
                         pendingMouseSens = sensitivity;
+                        activationStep = "permissao";
                         openOverlaySettings();
                         forwardMouseState("permission",
                                 "Permita exibir sobre outros apps para usar o mouse flutuante");
                         return;
                     }
+                    activationStep = "start-service";
                     startMouseService(trimmed, port,
                             token == null ? "" : token, sensitivity);
                 }
@@ -128,6 +147,7 @@ public class MainActivity extends Activity {
             runOnUiThread(new Runnable() {
                 @Override
                 public void run() {
+                    mouseStopRequested = true;
                     stopService(new Intent(MainActivity.this, FloatingMouseService.class));
                 }
             });
@@ -163,17 +183,18 @@ public class MainActivity extends Activity {
             }
         }
         if (pendingMouseHost != null && canDrawOverlays()) {
-            startMouseService(pendingMouseHost, pendingMousePort,
-                    pendingMouseToken, pendingMouseSens);
+            KgfLog.d(this, "act", "onResume: permissão concedida, iniciando pendente");
+            String pending = pendingMouseHost;
             pendingMouseHost = null;
-        } else if (FloatingMouseService.isRunning()) {
-            SharedPreferences sp = getSharedPreferences(MOUSE_PREFS, MODE_PRIVATE);
-            forwardMouseState(sp.getString("state", "on"), sp.getString("msg", ""));
+            startMouseService(pending, pendingMousePort,
+                    pendingMouseToken, pendingMouseSens);
         } else {
-            getSharedPreferences(MOUSE_PREFS, MODE_PRIVATE).edit()
-                    .putBoolean("on", false)
-                    .apply();
-            forwardMouseState("off", "");
+            MouseStatus.Info info = MouseStatus.read(this);
+            if (info.on) {
+                forwardMouseState(info.state, info.msg);
+            } else {
+                forwardMouseState("off", "");
+            }
         }
     }
 
@@ -190,7 +211,12 @@ public class MainActivity extends Activity {
     }
 
     private boolean canDrawOverlays() {
-        return Build.VERSION.SDK_INT < 23 || Settings.canDrawOverlays(this);
+        try {
+            return Build.VERSION.SDK_INT < 23 || Settings.canDrawOverlays(this);
+        } catch (Throwable e) {
+            KgfLog.d(this, "act", "canDrawOverlays falhou: " + e);
+            return Build.VERSION.SDK_INT < 23;
+        }
     }
 
     private void openOverlaySettings() {
@@ -213,6 +239,9 @@ public class MainActivity extends Activity {
                 .putExtra(FloatingMouseService.EXTRA_PORT, port)
                 .putExtra(FloatingMouseService.EXTRA_TOKEN, token)
                 .putExtra(FloatingMouseService.EXTRA_SENS, sens);
+        KgfLog.d(this, "act", "startMouseService " + host + ":" + port);
+        activationStep = "service-call";
+        mouseStopRequested = false;
         try {
             if (Build.VERSION.SDK_INT >= 26) {
                 startForegroundService(i);
@@ -220,9 +249,55 @@ public class MainActivity extends Activity {
                 startService(i);
             }
             forwardMouseState("on", "Mouse flutuante ativado");
-        } catch (Exception e) {
-            forwardMouseState("error", "Não foi possível iniciar o mouse flutuante");
+            KgfLog.d(this, "act", "startForegroundService chamado");
+            watchActivation();
+        } catch (Throwable e) {
+            KgfLog.d(this, "act", "startMouseService FALHOU: " + e);
+            forwardMouseState("error", "Não foi possível iniciar o mouse flutuante: " + e.getMessage());
         }
+    }
+
+    /**
+     * Verifica, de fora da linha principal, se a ativação chegou ao serviço.
+     * Serve para diagnosticar travamentos: o processo do rato é separado, então
+     * o app continua respondendo mesmo se este relatório não aparecer.
+     */
+    private void watchActivation() {
+        mainAlive = false;
+        activationStep = "aguardando-service";
+        final String step = activationStep;
+        ui.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                mainAlive = true;
+                KgfLog.d(MainActivity.this, "act", "main thread viva (" + step + ")");
+            }
+        }, 1200L);
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    Thread.sleep(4000L);
+                } catch (InterruptedException e) {
+                    return;
+                }
+                final MouseStatus.Info info = MouseStatus.read(MainActivity.this);
+                KgfLog.d(MainActivity.this, "act", "watchdog 4s: mainAlive=" + mainAlive
+                        + " step=" + activationStep
+                        + " mouse.on=" + info.on + " state=" + info.state + " msg=" + info.msg);
+                if (!info.on && !mouseStopRequested) {
+                    ui.post(new Runnable() {
+                        @Override
+                        public void run() {
+                            if (!mouseStopRequested) {
+                                forwardMouseState("error",
+                                        "O mouse flutuante não iniciou. " + info.msg);
+                            }
+                        }
+                    });
+                }
+            }
+        }, "kgf-act-wd").start();
     }
 
     private void forwardMouseState(final String state, final String msg) {
@@ -280,6 +355,8 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        KgfLog.init(this, "app");
+        KgfLog.d(this, "app", "onCreate; pid=" + android.os.Process.myPid());
 
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         if (Build.VERSION.SDK_INT >= 21) {

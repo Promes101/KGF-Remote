@@ -244,6 +244,20 @@ bloqueiam a comunicação. Se não conectar, use A ou B.
 
 ---
 
+## ✨ Novidades da versão 1.9
+
+- **O mouse flutuante agora roda em um processo separado** (`:floating`): se o
+  rato tiver qualquer problema, **o app não congela** e continua respondendo.
+  O botão **🖱 Flut.** e a notificação **Desligar** continuam funcionando.
+- **Ativação protegida**: cada etapa (permissão, início do serviço, conexão) é
+  registrada; se o serviço não subir em alguns segundos, o app avisa em vez de
+  ficar parado.
+- **Diagnóstico no Downloads**: o app grava
+  `Downloads/kgf-remote-log-app.txt` e `Downloads/kgf-remote-log-mouse.txt`.
+  Se algo falhar, esses arquivos mostram exatamente onde parou.
+- Correção do estado “ligado fantasma”: o app só mostra **🖱 ON** quando o
+  serviço realmente está rodando.
+
 ## ✨ Novidades da versão 1.8
 
 - **Rato verde flutuante**: um mouse em forma de rato que fica sobre os outros
@@ -321,6 +335,10 @@ bash start-receiver.sh --dry-run
   vários clientes ao mesmo tempo). Toque no rato para ver a mensagem de erro.
 - **O rato se move mas o ponteiro do desktop não** → rode `bash diagnostico.sh`
   no Termux e confira o display do Termux:X11 (`--display :0`).
+- **O app travou ou o rato não iniciou** → abra o gerenciador de arquivos e veja
+  `Downloads/kgf-remote-log-app.txt` e `Downloads/kgf-remote-log-mouse.txt`; a
+  última linha mostra onde parou. Isso não afeta o uso normal e pode ser
+  apagado quando quiser.
 - **Fica em “Aguardando o receptor”** → preencha o campo **Senha**.
 - **Não conecta** → veja se os dois estão na mesma rede; teste com o hotspot do
   próprio celular (veja “Wi-Fi: quem liga o quê?”).
