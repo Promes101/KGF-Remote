@@ -13,6 +13,11 @@ import java.io.OutputStreamWriter;
 import java.net.InetSocketAddress;
 import java.net.Socket;
 import java.nio.charset.StandardCharsets;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadFactory;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * Conexão própria do mouse flutuante com o receptor.
@@ -29,10 +34,28 @@ final class MouseLink {
 
     private static final int CONNECT_TIMEOUT_MS = 5000;
     private static final int AUTH_TIMEOUT_MS = 4500;
+    private static final int MAX_QUEUED_WRITES = 80;
 
     private final Listener listener;
     private final Handler main = new Handler(Looper.getMainLooper());
     private final Object writeLock = new Object();
+    private final AtomicInteger queued = new AtomicInteger();
+
+    /**
+     * Envio fora da thread principal: se o Wi-Fi engasgar, o rato (e o app)
+     * continuam respondendo em vez de esperar o socket.
+     */
+    private final ThreadPoolExecutor out = new ThreadPoolExecutor(
+            1, 1, 15L, TimeUnit.SECONDS,
+            new LinkedBlockingQueue<Runnable>(),
+            new ThreadFactory() {
+                @Override
+                public Thread newThread(Runnable r) {
+                    Thread t = new Thread(r, "kgf-mouse-write");
+                    t.setDaemon(true);
+                    return t;
+                }
+            });
 
     private volatile Socket socket;
     private volatile BufferedWriter writer;
@@ -42,6 +65,7 @@ final class MouseLink {
 
     MouseLink(Listener listener) {
         this.listener = listener;
+        out.allowCoreThreadTimeOut(true);
     }
 
     boolean isConnected() {
@@ -197,6 +221,30 @@ final class MouseLink {
         return writeRaw(line);
     }
 
+    /**
+     * Envia sem bloquear quem chamou (a thread da interface).
+     * A fila é única, então a ordem dos eventos é preservada.
+     */
+    void sendAsync(final String line) {
+        if (!authed || writer == null) return;
+        if (queued.get() >= MAX_QUEUED_WRITES) return;
+        queued.incrementAndGet();
+        try {
+            out.execute(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        writeRaw(line);
+                    } finally {
+                        queued.decrementAndGet();
+                    }
+                }
+            });
+        } catch (Throwable e) {
+            queued.decrementAndGet();
+        }
+    }
+
     void disconnect() {
         userClosed = true;
         closeLink();
@@ -204,18 +252,11 @@ final class MouseLink {
 
     private void closeLink() {
         Socket s = socket;
-        BufferedWriter w = writer;
         socket = null;
         writer = null;
         authed = false;
-        if (w != null) {
-            synchronized (writeLock) {
-                try {
-                    w.flush();
-                } catch (Exception ignored) {
-                }
-            }
-        }
+        // Não faz flush aqui: fechar o socket descarta o que não foi enviado e
+        // evita prender a thread principal em uma rede lenta.
         if (s != null) {
             try {
                 s.close();

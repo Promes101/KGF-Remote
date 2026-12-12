@@ -255,6 +255,8 @@ bloqueiam a comunicação. Se não conectar, use A ou B.
 - **Diagnóstico no Downloads**: o app grava
   `Downloads/kgf-remote-log-app.txt` e `Downloads/kgf-remote-log-mouse.txt`.
   Se algo falhar, esses arquivos mostram exatamente onde parou.
+- **Eventos do rato enviados fora da thread principal**: se o Wi-Fi engasgar,
+  arrastar/clicar não prende mais a interface.
 - Correção do estado “ligado fantasma”: o app só mostra **🖱 ON** quando o
   serviço realmente está rodando.
 

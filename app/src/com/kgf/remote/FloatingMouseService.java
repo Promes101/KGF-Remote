@@ -448,13 +448,13 @@ public class FloatingMouseService extends Service {
 
     private void sendJson(String json) {
         if (link == null) return;
-        link.send(json);
+        link.sendAsync(json);
     }
 
     private void releaseButtons() {
         if (link == null) return;
-        link.send("{\"t\":\"up\",\"b\":1}");
-        link.send("{\"t\":\"up\",\"b\":3}");
+        link.sendAsync("{\"t\":\"up\",\"b\":1}");
+        link.sendAsync("{\"t\":\"up\",\"b\":3}");
     }
 
     // ------------------------------------------------------------ notificação
