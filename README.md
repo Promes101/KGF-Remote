@@ -177,26 +177,32 @@ botões **✕ SAIR DO TECLADO** e **LED**.
 - **🔊 / 🔇** no topo liga/desliga o som das teclas
 - O botão **Voltar** do Android fecha o teclado; apertando de novo, desconecta
 
-#### Mouse flutuante (sobre outros apps)
+#### Mouse flutuante (o rato verde)
 
 Depois de conectar, toque em **🖱 Flut.** no topo. O app pede a permissão
-**Exibir sobre outros apps**; aceite e volte ao KGF Remote. Um trackpad pequeno
-aparece por cima de qualquer aplicativo e **continua controlando o desktop
-mesmo quando você sai do KGF Remote** (Home, outro app, recentes…).
+**Exibir sobre outros apps**; aceite e volte ao KGF Remote. Um **rato verde**
+aparece por cima de qualquer aplicativo, igual aos pets do KGF Pet, e
+**continua controlando o desktop mesmo quando você sai do KGF Remote** (Home,
+outro app, recentes…).
 
-- **Arraste** no trackpad = mover o ponteiro
+- **Arraste o rato** para qualquer canto da tela: o rato acompanha o dedo e o
+  ponteiro do desktop se move junto
 - **Toque** = clique esquerdo
-- **Toque longo** = clique direito
+- **Segure** (toque longo) = clique direito
 - **2 dedos arrastando** = rolagem
-- **L / R** = segurar o botão esquerdo/direito (arrastar, selecionar)
-- **▲ / ▼** = rolagem contínua
-- Arraste o topo **⣿ MOUSE** para mudar o painel de lugar; **✕** desliga
-- A notificação **Mouse flutuante KGF** também tem **Desligar**
-- Ele usa a **mesma senha** e abre uma **conexão própria** com o receptor, então
-  pode ficar ligado junto com a tela normal do controle
+- **2 dedos, toque rápido** = clique direito
+- A bolinha no canto do rato mostra o estado: **verde** conectado, **amarela**
+  conectando, **vermelha** erro
+- Se estiver sem conexão, **toque no rato** para ver o último erro
+- A notificação **Mouse flutuante KGF** tem **Abrir app** e **Desligar**
+- O botão **🖱 Flut.** no app também liga/desliga; **Sair** desliga
 
-> O receptor aceita vários clientes ao mesmo tempo; a conexão do mouse
-> flutuante não derruba a do app.
+Ele usa a **mesma senha** e abre uma **conexão própria** com o receptor, então
+pode ficar ligado junto com a tela normal do controle. A posição do rato e a
+sensibilidade ficam salvas.
+
+> O receptor aceita vários clientes ao mesmo tempo; a conexão do rato verde não
+> derruba a do app.
 
 #### Sair
 
@@ -238,15 +244,15 @@ bloqueiam a comunicação. Se não conectar, use A ou B.
 
 ---
 
-## ✨ Novidades da versão 1.7
+## ✨ Novidades da versão 1.8
 
-- **Mouse flutuante**: trackpad sobreposto aos outros apps (`🖱 Flut.` no
-  topo). Continua controlando o desktop depois de sair do KGF Remote, com
-  clique esquerdo/direito, rolagem e botões de manter pressionado.
-- **Conexão própria do mouse flutuante**: ele abre o seu próprio cliente no
-  receptor e reconecta sozinho se a rede cair.
-- **Painel arrastável** com posição e sensibilidade salvas, notificação com
-  ação **Desligar** e reposicionamento automático ao girar a tela.
+- **Rato verde flutuante**: um mouse em forma de rato que fica sobre os outros
+  apps e pode ser arrastado para qualquer canto da tela, como os pets do KGF
+  Pet. Continua controlando o desktop depois de sair do KGF Remote.
+- **Toque = clique esquerdo**, **segurar = clique direito**, **2 dedos =
+  rolagem**; a bolinha de estado mostra conectado/conectando/erro.
+- **Conexão própria** com o receptor, com reconexão automática, posição e
+  sensibilidade salvas e notificação com ação **Desligar**.
 
 ## ✨ Novidades da versão 1.6
 
@@ -307,6 +313,14 @@ bash start-receiver.sh --dry-run
   **no Termux**, fora da distro, para o `xdotool` alcançar o Termux:X11.
 - **Diz “Senha incorreta”** → use a senha de 4 dígitos que o receptor mostra
   (ela muda a cada início, a menos que use `--token 1234`).
+- **O rato verde não aparece** → permita **Exibir sobre outros apps** para o
+  KGF Remote nas configurações do Android; depois toque em **🖱 Flut.** de novo.
+- **O rato verde fica vermelho ou “sem conexão”** → confira o **IP** e a
+  **senha**, e deixe o receptor aberto no Termux. O rato abre uma segunda
+  conexão; use o `KGF-Remote-receiver.zip` mais recente (o receptor atual aceita
+  vários clientes ao mesmo tempo). Toque no rato para ver a mensagem de erro.
+- **O rato se move mas o ponteiro do desktop não** → rode `bash diagnostico.sh`
+  no Termux e confira o display do Termux:X11 (`--display :0`).
 - **Fica em “Aguardando o receptor”** → preencha o campo **Senha**.
 - **Não conecta** → veja se os dois estão na mesma rede; teste com o hotspot do
   próprio celular (veja “Wi-Fi: quem liga o quê?”).

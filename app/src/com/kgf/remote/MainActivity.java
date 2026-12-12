@@ -87,13 +87,12 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public String version() {
-            return "1.7";
+            return "1.8";
         }
 
         @JavascriptInterface
         public boolean isFloatingMouseOn() {
-            return getSharedPreferences(MOUSE_PREFS, MODE_PRIVATE)
-                    .getBoolean("on", false);
+            return FloatingMouseService.isRunning();
         }
 
         @JavascriptInterface
@@ -167,11 +166,14 @@ public class MainActivity extends Activity {
             startMouseService(pendingMouseHost, pendingMousePort,
                     pendingMouseToken, pendingMouseSens);
             pendingMouseHost = null;
-        } else {
+        } else if (FloatingMouseService.isRunning()) {
             SharedPreferences sp = getSharedPreferences(MOUSE_PREFS, MODE_PRIVATE);
-            if (sp.getBoolean("on", false)) {
-                forwardMouseState(sp.getString("state", "on"), sp.getString("msg", ""));
-            }
+            forwardMouseState(sp.getString("state", "on"), sp.getString("msg", ""));
+        } else {
+            getSharedPreferences(MOUSE_PREFS, MODE_PRIVATE).edit()
+                    .putBoolean("on", false)
+                    .apply();
+            forwardMouseState("off", "");
         }
     }
 

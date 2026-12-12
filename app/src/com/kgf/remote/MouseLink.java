@@ -48,6 +48,10 @@ final class MouseLink {
         return authed && writer != null;
     }
 
+    boolean isBusy() {
+        return connecting || socket != null;
+    }
+
     void connect(final String host, final int port, final String token) {
         if (connecting) return;
         if (socket != null) return;
